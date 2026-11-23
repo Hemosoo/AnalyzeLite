@@ -4,3 +4,4 @@ __pycache__/
 *.MOV
 *.mp4
 .DS_Store
+!clips/*.MOV

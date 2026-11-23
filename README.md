@@ -19,10 +19,10 @@ Run `uv run infer.py` with no question to keep the model loaded and ask question
 ## Evaluate
 
 ```
-uv run run_eval.py ~/Downloads experiments/results.csv --frames 4 8 16
+uv run run_eval.py clips experiments/results.csv --frames 4 8 16
 ```
 
-This asks every question in `questions.csv` about its clip, scores the answers against the ground truth, and logs latency and memory for each. Results so far are in `experiments/`.
+The clips are in `clips/` (GPS location removed). This asks every question in `questions.csv` about its clip, scores the answers against the ground truth, and logs latency and memory for each. Results so far are in `experiments/`.
 
 ## Test
 
