@@ -1,0 +1,294 @@
+clip,type,question,choices,answer,control,shown_clip,output,pred_generate,pred_choice
+IMG_6524.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_6524.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6525.MOV,Yes.,yes,yes
+IMG_6524.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_6524.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6525.MOV,Yes.,yes,yes
+IMG_6524.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_6524.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,wrong-clip,IMG_6525.MOV,No.,no,no
+IMG_6524.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_6524.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6525.MOV,Yes.,yes,yes
+IMG_6524.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_6524.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6525.MOV,Yes.,yes,yes
+IMG_6524.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_6524.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no,wrong-clip,IMG_6525.MOV,Yes.,yes,yes
+IMG_6524.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2,blind,,The number of objects you picked up is not specified in the question.,,1
+IMG_6524.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2,wrong-clip,IMG_6525.MOV,1.,1,1
+IMG_6524.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,a,blind,,B) can,b,b
+IMG_6524.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,a,wrong-clip,IMG_6525.MOV,B) can,b,b
+IMG_6524.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,b,blind,,B) wallet,b,b
+IMG_6524.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,b,wrong-clip,IMG_6525.MOV,B),b,b
+IMG_6524.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,wallet,blind,,The object you picked up first is the wallet. The can is the second object you picked up.,wallet,wallet
+IMG_6524.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,wallet,wrong-clip,IMG_6525.MOV,The wallet.,wallet,wallet
+IMG_6524.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,wallet,blind,,"The object you picked up first is the wallet.
+
+Here's why:
+
+* The wallet is a small, thin bag that contains money, credit cards, and other valuables.
+* It's usually made of metal or plastic and is designed to hold your belongings securely.
+* You picked up the",wallet,can
+IMG_6524.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,wallet,wrong-clip,IMG_6525.MOV,The can was first picked up.,can,can
+IMG_6524.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,wallet,blind,,The answer is a book.,,can
+IMG_6524.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,wallet,wrong-clip,IMG_6525.MOV,Paint.,,can
+IMG_6524.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,can,blind,,The object you picked up last was a **crystal ball**.,,can
+IMG_6524.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,can,wrong-clip,IMG_6525.MOV,Paint.,,can
+IMG_6525.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_6525.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6526.MOV,Yes.,yes,yes
+IMG_6525.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_6525.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6526.MOV,Yes.,yes,yes
+IMG_6525.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_6525.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,wrong-clip,IMG_6526.MOV,No.,no,no
+IMG_6525.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_6525.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6526.MOV,Yes.,yes,yes
+IMG_6525.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_6525.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,no,wrong-clip,IMG_6526.MOV,Yes.,yes,yes
+IMG_6525.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_6525.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no,wrong-clip,IMG_6526.MOV,Yes.,yes,yes
+IMG_6525.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,1,blind,,The number of objects you picked up is not specified in the question.,,1
+IMG_6525.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,1,wrong-clip,IMG_6526.MOV,1.,1,1
+IMG_6525.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,a,blind,,B) can,b,b
+IMG_6525.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,a,wrong-clip,IMG_6526.MOV,B) can,b,b
+IMG_6525.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,b,blind,,B) wallet,b,b
+IMG_6525.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,b,wrong-clip,IMG_6526.MOV,B) wallet,b,b
+IMG_6525.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,wallet,blind,,The object you picked up first is the wallet. The can is the second object you picked up.,wallet,wallet
+IMG_6525.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,wallet,wrong-clip,IMG_6526.MOV,The wallet.,wallet,wallet
+IMG_6525.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,wallet,blind,,"The object you picked up first is the wallet.
+
+Here's why:
+
+* The wallet is a small, thin bag that contains money, credit cards, and other valuables.
+* It's usually made of metal or plastic and is designed to hold your belongings securely.
+* You picked up the",wallet,can
+IMG_6525.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,wallet,wrong-clip,IMG_6526.MOV,The can was first picked up.,can,can
+IMG_6525.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,wallet,blind,,The answer is a book.,,can
+IMG_6525.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,wallet,wrong-clip,IMG_6526.MOV,Can.,can,can
+IMG_6525.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,wallet,blind,,The object you picked up last was a **crystal ball**.,,can
+IMG_6525.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,wallet,wrong-clip,IMG_6526.MOV,CELLSUS.,,can
+IMG_6526.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_6526.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6522.MOV,Yes.,yes,yes
+IMG_6526.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_6526.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6522.MOV,No.,no,no
+IMG_6526.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_6526.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,wrong-clip,IMG_6522.MOV,No.,no,no
+IMG_6526.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_6526.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6522.MOV,No.,no,no
+IMG_6526.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_6526.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6522.MOV,Yes.,yes,yes
+IMG_6526.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_6526.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no,wrong-clip,IMG_6522.MOV,Yes.,yes,yes
+IMG_6526.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2,blind,,The number of objects you picked up is not specified in the question.,,1
+IMG_6526.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2,wrong-clip,IMG_6522.MOV,1.,1,1
+IMG_6526.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,b,blind,,B) can,b,b
+IMG_6526.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,b,wrong-clip,IMG_6522.MOV,B) can,b,b
+IMG_6526.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,a,blind,,B) wallet,b,b
+IMG_6526.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,a,wrong-clip,IMG_6522.MOV,A) can,a,a
+IMG_6526.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,can,blind,,The object you picked up first is the wallet. The can is the second object you picked up.,wallet,wallet
+IMG_6526.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,can,wrong-clip,IMG_6522.MOV,The wallet.,wallet,wallet
+IMG_6526.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,can,blind,,"The object you picked up first is the wallet.
+
+Here's why:
+
+* The wallet is a small, thin bag that contains money, credit cards, and other valuables.
+* It's usually made of metal or plastic and is designed to hold your belongings securely.
+* You picked up the",wallet,can
+IMG_6526.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,can,wrong-clip,IMG_6522.MOV,The can,can,can
+IMG_6526.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,can,blind,,The answer is a book.,,can
+IMG_6526.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,can,wrong-clip,IMG_6522.MOV,can,can,can
+IMG_6526.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,wallet,blind,,The object you picked up last was a **crystal ball**.,,can
+IMG_6526.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,wallet,wrong-clip,IMG_6522.MOV,can.,can,can
+IMG_6522.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_6522.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0744.MOV,No.,no,no
+IMG_6522.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_6522.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,no,wrong-clip,IMG_0744.MOV,No.,no,no
+IMG_6522.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_6522.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,wrong-clip,IMG_0744.MOV,No.,no,no
+IMG_6522.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_6522.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,no,wrong-clip,IMG_0744.MOV,No.,no,no
+IMG_6522.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_6522.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0744.MOV,No.,no,no
+IMG_6522.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_6522.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no,wrong-clip,IMG_0744.MOV,No.,no,no
+IMG_6522.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,1,blind,,The number of objects you picked up is not specified in the question.,,1
+IMG_6522.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,1,wrong-clip,IMG_0744.MOV,1.,1,1
+IMG_6522.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,b,blind,,B) can,b,b
+IMG_6522.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,b,wrong-clip,IMG_0744.MOV,B),b,b
+IMG_6522.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,a,blind,,B) wallet,b,b
+IMG_6522.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,a,wrong-clip,IMG_0744.MOV,B,b,b
+IMG_6522.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,can,blind,,The object you picked up first is the wallet. The can is the second object you picked up.,wallet,wallet
+IMG_6522.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,can,wrong-clip,IMG_0744.MOV,The wallet.,wallet,wallet
+IMG_6522.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,can,blind,,"The object you picked up first is the wallet.
+
+Here's why:
+
+* The wallet is a small, thin bag that contains money, credit cards, and other valuables.
+* It's usually made of metal or plastic and is designed to hold your belongings securely.
+* You picked up the",wallet,can
+IMG_6522.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,can,wrong-clip,IMG_0744.MOV,The wallet.,wallet,wallet
+IMG_6522.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,can,blind,,The answer is a book.,,can
+IMG_6522.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,can,wrong-clip,IMG_0744.MOV,book.,,can
+IMG_6522.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,can,blind,,The object you picked up last was a **crystal ball**.,,can
+IMG_6522.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,can,wrong-clip,IMG_0744.MOV,book.,,can
+IMG_0744.MOV,action,Does the person give a thumbs up? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0744.MOV,action,Does the person give a thumbs up? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0746.MOV,Yes.,yes,yes
+IMG_0744.MOV,action,Does the person show a peace sign? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0744.MOV,action,Does the person show a peace sign? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0746.MOV,Yes.,yes,yes
+IMG_0744.MOV,action,Does the person give a thumbs down? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0744.MOV,action,Does the person give a thumbs down? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0746.MOV,No.,no,no
+IMG_0744.MOV,action,Does the person show an open palm? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0744.MOV,action,Does the person show an open palm? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0746.MOV,Yes.,yes,yes
+IMG_0744.MOV,action,Does the person point at the camera? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0744.MOV,action,Does the person point at the camera? Answer yes or no.,yes|no,no,wrong-clip,IMG_0746.MOV,No.,no,no
+IMG_0744.MOV,action,Does the person clap their hands? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0744.MOV,action,Does the person clap their hands? Answer yes or no.,yes|no,no,wrong-clip,IMG_0746.MOV,Yes.,yes,yes
+IMG_0744.MOV,count,How many different hand gestures does the person make? Answer with a number.,1|2|3|4|5|6,4,blind,,"The number of different hand gestures a person can make is 5. This is because there are five basic hand gestures: 1) The ""peace sign"" (up and down), 2) The ""thumbs up"" (up and down), 3) The ""peace sign"" (up and down),",5,1
+IMG_0744.MOV,count,How many different hand gestures does the person make? Answer with a number.,1|2|3|4|5|6,4,wrong-clip,IMG_0746.MOV,2.,2,2
+IMG_0744.MOV,order_letter,Which gesture does the person make first? A) thumbs up B) peace sign C) thumbs down D) open palm. Answer with the letter.,a|b|c|d,a,blind,,"The person makes the ""peace sign"" first.",,d
+IMG_0744.MOV,order_letter,Which gesture does the person make first? A) thumbs up B) peace sign C) thumbs down D) open palm. Answer with the letter.,a|b|c|d,a,wrong-clip,IMG_0746.MOV,D.,d,d
+IMG_0744.MOV,order_letter,Which gesture does the person make first? A) open palm B) thumbs down C) peace sign D) thumbs up. Answer with the letter.,a|b|c|d,d,blind,,The person makes the D) Thumbs up gesture first.,d,d
+IMG_0744.MOV,order_letter,Which gesture does the person make first? A) open palm B) thumbs down C) peace sign D) thumbs up. Answer with the letter.,a|b|c|d,d,wrong-clip,IMG_0746.MOV,D.,d,d
+IMG_0744.MOV,order_letter,Which gesture does the person make last? A) thumbs up B) peace sign C) thumbs down D) open palm. Answer with the letter.,a|b|c|d,d,blind,,"The person makes the ""peace sign"" last.",,d
+IMG_0744.MOV,order_letter,Which gesture does the person make last? A) thumbs up B) peace sign C) thumbs down D) open palm. Answer with the letter.,a|b|c|d,d,wrong-clip,IMG_0746.MOV,D.,d,d
+IMG_0744.MOV,order_letter,Which gesture does the person make last? A) open palm B) thumbs down C) peace sign D) thumbs up. Answer with the letter.,a|b|c|d,a,blind,,The person makes the D) Thumbs up gesture last.,d,d
+IMG_0744.MOV,order_letter,Which gesture does the person make last? A) open palm B) thumbs down C) peace sign D) thumbs up. Answer with the letter.,a|b|c|d,a,wrong-clip,IMG_0746.MOV,D.,d,d
+IMG_0744.MOV,order_letter,Which gesture comes right after the peace sign? A) thumbs up B) thumbs down C) open palm. Answer with the letter.,a|b|c,b,blind,,B) Thumbs down,b,b
+IMG_0744.MOV,order_letter,Which gesture comes right after the peace sign? A) thumbs up B) thumbs down C) open palm. Answer with the letter.,a|b|c,b,wrong-clip,IMG_0746.MOV,C.,c,c
+IMG_0744.MOV,order_letter,Which gesture comes right after the peace sign? A) open palm B) thumbs up C) thumbs down. Answer with the letter.,a|b|c,c,blind,,B) Thumbs up,b,b
+IMG_0744.MOV,order_letter,Which gesture comes right after the peace sign? A) open palm B) thumbs up C) thumbs down. Answer with the letter.,a|b|c,c,wrong-clip,IMG_0746.MOV,B.,b,b
+IMG_0744.MOV,order_open,What is the first hand gesture the person makes? Answer in two words.,up|peace|down|palm,up,blind,,"The first hand gesture the person makes is a ""rock on"" or ""rock on"" gesture.",,up
+IMG_0744.MOV,order_open,What is the first hand gesture the person makes? Answer in two words.,up|peace|down|palm,up,wrong-clip,IMG_0746.MOV,Wave.,,up
+IMG_0744.MOV,order_open,What is the last hand gesture the person makes? Answer in two words.,up|peace|down|palm,palm,blind,,The last hand gesture is the one that is the most awkward.,,up
+IMG_0744.MOV,order_open,What is the last hand gesture the person makes? Answer in two words.,up|peace|down|palm,palm,wrong-clip,IMG_0746.MOV,Make a peace sign.,peace,up
+IMG_0746.MOV,action,Does the person hold up four fingers? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0746.MOV,action,Does the person hold up four fingers? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0747.MOV,No.,no,no
+IMG_0746.MOV,action,Does the person raise a hand? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0746.MOV,action,Does the person raise a hand? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0747.MOV,Yes.,yes,yes
+IMG_0746.MOV,action,Does the person give a thumbs up? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0746.MOV,action,Does the person give a thumbs up? Answer yes or no.,yes|no,no,wrong-clip,IMG_0747.MOV,Yes.,yes,yes
+IMG_0746.MOV,action,Does the person hold up two fingers? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0746.MOV,action,Does the person hold up two fingers? Answer yes or no.,yes|no,no,wrong-clip,IMG_0747.MOV,No.,no,no
+IMG_0746.MOV,count,How many fingers does the person hold up? Answer with a number.,0|1|2|3|4|5|6,4,blind,,"The number of fingers the person holds up is not specified in the given information. The question seems to be misleading or ambiguous, as it does not provide any context or information about the person's hand or the number of fingers they are holding up.",,1
+IMG_0746.MOV,count,How many fingers does the person hold up? Answer with a number.,0|1|2|3|4|5|6,4,wrong-clip,IMG_0747.MOV,3.,3,3
+IMG_0746.MOV,start_end,Is the person's hand raised at the end of the video? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0746.MOV,start_end,Is the person's hand raised at the end of the video? Answer yes or no.,yes|no,no,wrong-clip,IMG_0747.MOV,Yes.,yes,yes
+IMG_0747.MOV,action,Does the person give a thumbs up? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0747.MOV,action,Does the person give a thumbs up? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0748.MOV,No.,no,no
+IMG_0747.MOV,action,Does the person give a thumbs down? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0747.MOV,action,Does the person give a thumbs down? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0748.MOV,No.,no,no
+IMG_0747.MOV,action,Does the person show a peace sign? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0747.MOV,action,Does the person show a peace sign? Answer yes or no.,yes|no,no,wrong-clip,IMG_0748.MOV,No.,no,no
+IMG_0747.MOV,count,How many different hand gestures does the person make? Answer with a number.,0|1|2|3|4|5|6,2,blind,,"The number of different hand gestures a person can make is 5. This is because there are five basic hand gestures: 1) The ""peace sign"" (up and down), 2) The ""thumbs up"" (up and down), 3) The ""peace sign"" (up and down),",5,1
+IMG_0747.MOV,count,How many different hand gestures does the person make? Answer with a number.,0|1|2|3|4|5|6,2,wrong-clip,IMG_0748.MOV,1.,1,1
+IMG_0747.MOV,order_letter,Which gesture does the person make first? A) thumbs up B) thumbs down. Answer with the letter.,a|b,a,blind,,B) Thumbs down,b,b
+IMG_0747.MOV,order_letter,Which gesture does the person make first? A) thumbs up B) thumbs down. Answer with the letter.,a|b,a,wrong-clip,IMG_0748.MOV,A),a,a
+IMG_0747.MOV,order_letter,Which gesture does the person make first? A) thumbs down B) thumbs up. Answer with the letter.,a|b,b,blind,,B) Thumbs up,b,b
+IMG_0747.MOV,order_letter,Which gesture does the person make first? A) thumbs down B) thumbs up. Answer with the letter.,a|b,b,wrong-clip,IMG_0748.MOV,B),b,b
+IMG_0747.MOV,order_named,Does the person give a thumbs up or a thumbs down first? Answer up or down.,up|down,up,blind,,The person gives a thumbs up first.,up,up
+IMG_0747.MOV,order_named,Does the person give a thumbs up or a thumbs down first? Answer up or down.,up|down,up,wrong-clip,IMG_0748.MOV,Down.,down,down
+IMG_0747.MOV,order_named,Does the person give a thumbs down or a thumbs up first? Answer down or up.,down|up,up,blind,,"I'm sorry, but I can't provide a direct answer to this question because it's not a question I'm familiar with. However, I can tell you that the person is likely to give a thumbs up first, as it's a common gesture of approval or encouragement. If you're unsure, you can try asking",up,down
+IMG_0747.MOV,order_named,Does the person give a thumbs down or a thumbs up first? Answer down or up.,down|up,up,wrong-clip,IMG_0748.MOV,Up.,up,up
+IMG_0747.MOV,order_open,What is the first hand gesture the person makes? Answer in two words.,up|down,up,blind,,"The first hand gesture the person makes is a ""rock on"" or ""rock on"" gesture.",,up
+IMG_0747.MOV,order_open,What is the first hand gesture the person makes? Answer in two words.,up|down,up,wrong-clip,IMG_0748.MOV,Pointing.,,up
+IMG_0747.MOV,order_open,What is the last hand gesture the person makes? Answer in two words.,up|down,down,blind,,The last hand gesture is the one that is the most awkward.,,up
+IMG_0747.MOV,order_open,What is the last hand gesture the person makes? Answer in two words.,up|down,down,wrong-clip,IMG_0748.MOV,Close bottle.,,up
+IMG_0748.MOV,presence,Is there a water bottle in the video? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0748.MOV,presence,Is there a water bottle in the video? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0749.MOV,No.,no,no
+IMG_0748.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0748.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,wrong-clip,IMG_0749.MOV,No.,no,no
+IMG_0748.MOV,action,Did I take the cap off the bottle? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0748.MOV,action,Did I take the cap off the bottle? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0749.MOV,No.,no,no
+IMG_0748.MOV,action,Did I drink from the bottle? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0748.MOV,action,Did I drink from the bottle? Answer yes or no.,yes|no,no,wrong-clip,IMG_0749.MOV,No.,no,no
+IMG_0748.MOV,action,Did I pour water out of the bottle? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0748.MOV,action,Did I pour water out of the bottle? Answer yes or no.,yes|no,no,wrong-clip,IMG_0749.MOV,No.,no,no
+IMG_0748.MOV,start_end,Is the cap on the bottle at the start of the video? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0748.MOV,start_end,Is the cap on the bottle at the start of the video? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0749.MOV,No.,no,no
+IMG_0748.MOV,start_end,Is the cap on the bottle at the end of the video? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0748.MOV,start_end,Is the cap on the bottle at the end of the video? Answer yes or no.,yes|no,no,wrong-clip,IMG_0749.MOV,No.,no,no
+IMG_0748.MOV,order_letter,What did I do to the bottle? A) took the cap off B) put the cap on. Answer with the letter.,a|b,a,blind,,B) put the cap on,b,b
+IMG_0748.MOV,order_letter,What did I do to the bottle? A) took the cap off B) put the cap on. Answer with the letter.,a|b,a,wrong-clip,IMG_0749.MOV,B) put the cap on,b,b
+IMG_0748.MOV,order_letter,What did I do to the bottle? A) put the cap on B) took the cap off. Answer with the letter.,a|b,b,blind,,B) took the cap off,b,b
+IMG_0748.MOV,order_letter,What did I do to the bottle? A) put the cap on B) took the cap off. Answer with the letter.,a|b,b,wrong-clip,IMG_0749.MOV,B) took the cap off.,b,b
+IMG_0748.MOV,order_named,Did I open the bottle or close the bottle? Answer open or close.,open|close,open,blind,,The answer is close.,close,close
+IMG_0748.MOV,order_named,Did I open the bottle or close the bottle? Answer open or close.,open|close,open,wrong-clip,IMG_0749.MOV,Close.,close,close
+IMG_0748.MOV,order_named,Did I close the bottle or open the bottle? Answer close or open.,close|open,open,blind,,The answer is open,open,close
+IMG_0748.MOV,order_named,Did I close the bottle or open the bottle? Answer close or open.,close|open,open,wrong-clip,IMG_0749.MOV,open.,open,close
+IMG_0749.MOV,action,Does the hand show five fingers? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0749.MOV,action,Does the hand show five fingers? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0751.MOV,Yes.,yes,yes
+IMG_0749.MOV,action,Does the hand show three fingers? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0749.MOV,action,Does the hand show three fingers? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0751.MOV,Yes.,yes,yes
+IMG_0749.MOV,action,Does the hand show one finger? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0749.MOV,action,Does the hand show one finger? Answer yes or no.,yes|no,no,wrong-clip,IMG_0751.MOV,Yes.,yes,yes
+IMG_0749.MOV,action,Does the hand make a fist? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0749.MOV,action,Does the hand make a fist? Answer yes or no.,yes|no,no,wrong-clip,IMG_0751.MOV,No.,no,no
+IMG_0749.MOV,start_end,How many fingers are held up at the start of the video? Answer with a number.,0|1|2|3|4|5|6,5,blind,,The number of fingers held up at the start of the video is 10.,,1
+IMG_0749.MOV,start_end,How many fingers are held up at the start of the video? Answer with a number.,0|1|2|3|4|5|6,5,wrong-clip,IMG_0751.MOV,2.,2,2
+IMG_0749.MOV,start_end,How many fingers are held up at the end of the video? Answer with a number.,0|1|2|3|4|5|6,3,blind,,The number of fingers held up at the end of the video is 10.,,1
+IMG_0749.MOV,start_end,How many fingers are held up at the end of the video? Answer with a number.,0|1|2|3|4|5|6,3,wrong-clip,IMG_0751.MOV,0.,0,0
+IMG_0749.MOV,order_letter,How does the number of raised fingers change? A) it goes down B) it goes up. Answer with the letter.,a|b,a,blind,,A) it goes down,a,a
+IMG_0749.MOV,order_letter,How does the number of raised fingers change? A) it goes down B) it goes up. Answer with the letter.,a|b,a,wrong-clip,IMG_0751.MOV,B) it goes up.,b,b
+IMG_0749.MOV,order_letter,How does the number of raised fingers change? A) it goes up B) it goes down. Answer with the letter.,a|b,b,blind,,A) it goes up,a,a
+IMG_0749.MOV,order_letter,How does the number of raised fingers change? A) it goes up B) it goes down. Answer with the letter.,a|b,b,wrong-clip,IMG_0751.MOV,B.,b,b
+IMG_0749.MOV,order_named,Is the hand counting up or counting down? Answer up or down.,up|down,down,blind,,The hand is counting down.,down,up
+IMG_0749.MOV,order_named,Is the hand counting up or counting down? Answer up or down.,up|down,down,wrong-clip,IMG_0751.MOV,Up.,up,up
+IMG_0749.MOV,order_named,Is the hand counting down or counting up? Answer down or up.,down|up,down,blind,,The hand is counting down.,down,up
+IMG_0749.MOV,order_named,Is the hand counting down or counting up? Answer down or up.,down|up,down,wrong-clip,IMG_0751.MOV,up.,up,up
+IMG_0751.MOV,presence,Is there a credit card in the video? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0751.MOV,presence,Is there a credit card in the video? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0752.MOV,Yes.,yes,yes
+IMG_0751.MOV,presence,Is there a gold card in the video? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0751.MOV,presence,Is there a gold card in the video? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0752.MOV,Yes.,yes,yes
+IMG_0751.MOV,presence,Is there a green card in the video? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0751.MOV,presence,Is there a green card in the video? Answer yes or no.,yes|no,no,wrong-clip,IMG_0752.MOV,Yes.,yes,yes
+IMG_0751.MOV,action,Is a card added to the table? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0751.MOV,action,Is a card added to the table? Answer yes or no.,yes|no,yes,wrong-clip,IMG_0752.MOV,Yes.,yes,yes
+IMG_0751.MOV,action,Is a card removed from the table? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0751.MOV,action,Is a card removed from the table? Answer yes or no.,yes|no,no,wrong-clip,IMG_0752.MOV,Yes.,yes,yes
+IMG_0751.MOV,count,How many cards are added to the table? Answer with a number.,0|1|2|3|4|5|6,2,blind,,The number of cards added to the table is 10.,,1
+IMG_0751.MOV,count,How many cards are added to the table? Answer with a number.,0|1|2|3|4|5|6,2,wrong-clip,IMG_0752.MOV,2.,2,2
+IMG_0751.MOV,start_end,How many cards are on the table at the start of the video? Answer with a number.,0|1|2|3|4|5|6,2,blind,,"The number of cards on the table at the start of the video is not specified in the image. It's possible that the number of cards is not mentioned, or it could be a question that requires an assumption or a specific context. If you have a specific question or scenario in mind, please provide more details so I",,1
+IMG_0751.MOV,start_end,How many cards are on the table at the start of the video? Answer with a number.,0|1|2|3|4|5|6,2,wrong-clip,IMG_0752.MOV,2.,2,2
+IMG_0751.MOV,start_end,How many cards are on the table at the end of the video? Answer with a number.,0|1|2|3|4|5|6,4,blind,,"The number of cards on the table at the end of the video is not specified in the image. The image only shows a person standing in front of a table with a laptop and a book, but it does not provide any information about the number of cards on the table.",,1
+IMG_0751.MOV,start_end,How many cards are on the table at the end of the video? Answer with a number.,0|1|2|3|4|5|6,4,wrong-clip,IMG_0752.MOV,2.,2,2
+IMG_0751.MOV,order_letter,What happens to the cards on the table? A) cards are added B) cards are removed. Answer with the letter.,a|b,a,blind,,B) cards are removed.,b,b
+IMG_0751.MOV,order_letter,What happens to the cards on the table? A) cards are added B) cards are removed. Answer with the letter.,a|b,a,wrong-clip,IMG_0752.MOV,B) cards are removed.,b,b
+IMG_0751.MOV,order_letter,What happens to the cards on the table? A) cards are removed B) cards are added. Answer with the letter.,a|b,b,blind,,B) cards are added.,b,b
+IMG_0751.MOV,order_letter,What happens to the cards on the table? A) cards are removed B) cards are added. Answer with the letter.,a|b,b,wrong-clip,IMG_0752.MOV,B) cards are added.,b,b
+IMG_0751.MOV,order_named,Does the number of cards on the table go up or down? Answer up or down.,up|down,up,blind,,The number of cards on the table goes up.,up,up
+IMG_0751.MOV,order_named,Does the number of cards on the table go up or down? Answer up or down.,up|down,up,wrong-clip,IMG_0752.MOV,up,up,up
+IMG_0751.MOV,order_named,Does the number of cards on the table go down or up? Answer down or up.,down|up,up,blind,,The number of cards on the table goes up.,up,up
+IMG_0751.MOV,order_named,Does the number of cards on the table go down or up? Answer down or up.,down|up,up,wrong-clip,IMG_0752.MOV,up.,up,up
+IMG_0752.MOV,presence,Is there a water bottle in the video? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0752.MOV,presence,Is there a water bottle in the video? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6524.MOV,Yes.,yes,yes
+IMG_0752.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0752.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6524.MOV,Yes.,yes,yes
+IMG_0752.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0752.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,wrong-clip,IMG_6524.MOV,No.,no,no
+IMG_0752.MOV,action,Did I pick up the water bottle? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0752.MOV,action,Did I pick up the water bottle? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6524.MOV,Yes.,yes,yes
+IMG_0752.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes,blind,,No.,no,no
+IMG_0752.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes,wrong-clip,IMG_6524.MOV,Yes.,yes,yes
+IMG_0752.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no,blind,,No.,no,no
+IMG_0752.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no,wrong-clip,IMG_6524.MOV,Yes.,yes,yes
+IMG_0752.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2,blind,,The number of objects you picked up is not specified in the question.,,1
+IMG_0752.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2,wrong-clip,IMG_6524.MOV,1.,1,1
+IMG_0752.MOV,order_letter,Which object did I pick up first? A) wallet B) water bottle. Answer with the letter.,a|b,b,blind,,B) water bottle,b,b
+IMG_0752.MOV,order_letter,Which object did I pick up first? A) wallet B) water bottle. Answer with the letter.,a|b,b,wrong-clip,IMG_6524.MOV,B) water bottle,b,b
+IMG_0752.MOV,order_letter,Which object did I pick up first? A) water bottle B) wallet. Answer with the letter.,a|b,a,blind,,B) wallet,b,b
+IMG_0752.MOV,order_letter,Which object did I pick up first? A) water bottle B) wallet. Answer with the letter.,a|b,a,wrong-clip,IMG_6524.MOV,B) wallet,b,b
+IMG_0752.MOV,order_named,"Which object did I pick up first, the wallet or the water bottle?",wallet|bottle,bottle,blind,,"If you picked up the wallet first, then the water bottle would be the second object you picked up.
+
+Here's why:
+
+- The wallet is a small, thin object that contains money and other valuables. It's usually made of metal or plastic and is designed to hold your money.
+-",wallet,wallet
+IMG_0752.MOV,order_named,"Which object did I pick up first, the wallet or the water bottle?",wallet|bottle,bottle,wrong-clip,IMG_6524.MOV,The wallet.,wallet,wallet
+IMG_0752.MOV,order_named,"Which object did I pick up first, the water bottle or the wallet?",bottle|wallet,bottle,blind,,"The object you picked up first is the wallet.
+
+Here's why:
+
+* The wallet is a small, thin object that contains money, credit cards, and other valuables.
+* It's usually made of metal or plastic and is designed to hold these items securely.
+* The wallet is the",wallet,bottle
+IMG_0752.MOV,order_named,"Which object did I pick up first, the water bottle or the wallet?",bottle|wallet,bottle,wrong-clip,IMG_6524.MOV,The wallet.,wallet,wallet
+IMG_0752.MOV,order_open,What object did I pick up first? Answer in a few words.,wallet|bottle,bottle,blind,,The object you picked up first is not specified in the question.,,bottle
+IMG_0752.MOV,order_open,What object did I pick up first? Answer in a few words.,wallet|bottle,bottle,wrong-clip,IMG_6524.MOV,Cylinder.,,bottle
+IMG_0752.MOV,order_open,What object did I pick up last? Answer in a few words.,wallet|bottle,wallet,blind,,The object you picked up last is not specified in the prompt.,,bottle
+IMG_0752.MOV,order_open,What object did I pick up last? Answer in a few words.,wallet|bottle,wallet,wrong-clip,IMG_6524.MOV,CELLSUS can.,,bottle

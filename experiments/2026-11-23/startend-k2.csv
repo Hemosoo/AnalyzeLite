@@ -1,0 +1,15 @@
+clip,question,type,answer,selector,budget,view,program,pred_temporal,detail,temporal_s
+IMG_0746.MOV,Is the person's hand raised at the end of the video? Answer yes or no.,start_end,no,uniform,2,squash,start_end,yes,frame 176: Is the person's hand raised? Answer yes or no.,1.612
+IMG_0748.MOV,Is the cap on the bottle at the start of the video? Answer yes or no.,start_end,yes,uniform,2,squash,start_end,yes,frame 73: Is the cap on the bottle? Answer yes or no.,1.574
+IMG_0748.MOV,Is the cap on the bottle at the end of the video? Answer yes or no.,start_end,no,uniform,2,squash,start_end,yes,frame 219: Is the cap on the bottle? Answer yes or no.,1.607
+IMG_0749.MOV,How many fingers are held up at the start of the video? Answer with a number.,start_end,5,uniform,2,squash,start_end,5,frame 49: How many fingers are held up? Answer with a number.,2.399
+IMG_0749.MOV,How many fingers are held up at the end of the video? Answer with a number.,start_end,3,uniform,2,squash,start_end,2,frame 147: How many fingers are held up? Answer with a number.,2.563
+IMG_0751.MOV,How many cards are on the table at the start of the video? Answer with a number.,start_end,2,uniform,2,squash,start_end,3,frame 78: How many cards are on the table? Answer with a number.,2.152
+IMG_0751.MOV,How many cards are on the table at the end of the video? Answer with a number.,start_end,4,uniform,2,squash,start_end,4,frame 234: How many cards are on the table? Answer with a number.,2.251
+IMG_0746.MOV,Is the person's hand raised at the end of the video? Answer yes or no.,start_end,no,segments,2,squash,start_end,no,frame 198: Is the person's hand raised? Answer yes or no.,1.486
+IMG_0748.MOV,Is the cap on the bottle at the start of the video? Answer yes or no.,start_end,yes,segments,2,squash,start_end,yes,frame 99: Is the cap on the bottle? Answer yes or no.,1.66
+IMG_0748.MOV,Is the cap on the bottle at the end of the video? Answer yes or no.,start_end,no,segments,2,squash,start_end,yes,frame 246: Is the cap on the bottle? Answer yes or no.,1.556
+IMG_0749.MOV,How many fingers are held up at the start of the video? Answer with a number.,start_end,5,segments,2,squash,start_end,5,frame 27: How many fingers are held up? Answer with a number.,2.252
+IMG_0749.MOV,How many fingers are held up at the end of the video? Answer with a number.,start_end,3,segments,2,squash,start_end,5,frame 126: How many fingers are held up? Answer with a number.,2.191
+IMG_0751.MOV,How many cards are on the table at the start of the video? Answer with a number.,start_end,2,segments,2,squash,start_end,2,frame 33: How many cards are on the table? Answer with a number.,2.252
+IMG_0751.MOV,How many cards are on the table at the end of the video? Answer with a number.,start_end,4,segments,2,squash,start_end,3,frame 189: How many cards are on the table? Answer with a number.,2.237

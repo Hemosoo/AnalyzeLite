@@ -1,0 +1,106 @@
+clip,type,question,choices,answer
+HO_01.MOV,presence,Is there a mug in the video? Answer yes or no.,yes|no,yes
+HO_01.MOV,presence,Are there keys in the video? Answer yes or no.,yes|no,yes
+HO_01.MOV,presence,Is there a phone in the video? Answer yes or no.,yes|no,yes
+HO_01.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+HO_01.MOV,action,Did I pick up the mug? Answer yes or no.,yes|no,yes
+HO_01.MOV,action,Did I pick up the keys? Answer yes or no.,yes|no,yes
+HO_01.MOV,action,Did I pick up the phone? Answer yes or no.,yes|no,no
+HO_01.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+HO_01.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+HO_01.MOV,order_letter,Which object did I pick up first? A) mug B) keys. Answer with the letter.,a|b,a
+HO_01.MOV,order_letter,Which object did I pick up first? A) keys B) mug. Answer with the letter.,a|b,b
+HO_01.MOV,order_named,"Which object did I pick up first, the mug or the keys?",mug|keys,mug
+HO_01.MOV,order_named,"Which object did I pick up first, the keys or the mug?",keys|mug,mug
+HO_01.MOV,order_open,What object did I pick up first? Answer in a few words.,mug|keys,mug
+HO_01.MOV,order_open,What object did I pick up last? Answer in a few words.,mug|keys,keys
+HO_02.MOV,presence,Are there keys in the video? Answer yes or no.,yes|no,yes
+HO_02.MOV,presence,Is there a mug in the video? Answer yes or no.,yes|no,yes
+HO_02.MOV,presence,Is there a phone in the video? Answer yes or no.,yes|no,yes
+HO_02.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+HO_02.MOV,action,Did I pick up the keys? Answer yes or no.,yes|no,yes
+HO_02.MOV,action,Did I pick up the mug? Answer yes or no.,yes|no,yes
+HO_02.MOV,action,Did I pick up the phone? Answer yes or no.,yes|no,no
+HO_02.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+HO_02.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+HO_02.MOV,order_letter,Which object did I pick up first? A) keys B) mug. Answer with the letter.,a|b,a
+HO_02.MOV,order_letter,Which object did I pick up first? A) mug B) keys. Answer with the letter.,a|b,b
+HO_02.MOV,order_named,"Which object did I pick up first, the keys or the mug?",keys|mug,keys
+HO_02.MOV,order_named,"Which object did I pick up first, the mug or the keys?",mug|keys,keys
+HO_02.MOV,order_open,What object did I pick up first? Answer in a few words.,keys|mug,keys
+HO_02.MOV,order_open,What object did I pick up last? Answer in a few words.,keys|mug,mug
+HO_03.MOV,presence,Is there a notebook in the video? Answer yes or no.,yes|no,yes
+HO_03.MOV,presence,Is there a pen in the video? Answer yes or no.,yes|no,yes
+HO_03.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+HO_03.MOV,action,Did I pick up the notebook? Answer yes or no.,yes|no,yes
+HO_03.MOV,action,Did I pick up the pen? Answer yes or no.,yes|no,no
+HO_03.MOV,action,Did I pick up the cup? Answer yes or no.,yes|no,no
+HO_03.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+HO_03.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,1
+HO_04.MOV,presence,Is there a pen in the video? Answer yes or no.,yes|no,yes
+HO_04.MOV,presence,Is there a cup in the video? Answer yes or no.,yes|no,yes
+HO_04.MOV,presence,Is there a notebook in the video? Answer yes or no.,yes|no,yes
+HO_04.MOV,presence,Is there a phone in the video? Answer yes or no.,yes|no,yes
+HO_04.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+HO_04.MOV,action,Did I pick up the pen? Answer yes or no.,yes|no,yes
+HO_04.MOV,action,Did I pick up the cup? Answer yes or no.,yes|no,yes
+HO_04.MOV,action,Did I pick up the notebook? Answer yes or no.,yes|no,yes
+HO_04.MOV,action,Did I pick up the phone? Answer yes or no.,yes|no,no
+HO_04.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+HO_04.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,3
+HO_04.MOV,order_letter,Which object did I pick up first? A) pen B) cup. Answer with the letter.,a|b,a
+HO_04.MOV,order_letter,Which object did I pick up first? A) cup B) pen. Answer with the letter.,a|b,b
+HO_04.MOV,order_named,"Which object did I pick up first, the pen or the cup?",pen|cup,pen
+HO_04.MOV,order_named,"Which object did I pick up first, the cup or the pen?",cup|pen,pen
+HO_04.MOV,order_open,What object did I pick up first? Answer in a few words.,pen|cup,pen
+HO_04.MOV,order_open,What object did I pick up last? Answer in a few words.,pen|cup,notebook
+HO_05.MOV,action,Does the person show a open palm? Answer yes or no.,yes|no,yes
+HO_05.MOV,action,Does the person show a thumbs up? Answer yes or no.,yes|no,yes
+HO_05.MOV,action,Does the person show a thumbs down? Answer yes or no.,yes|no,no
+HO_05.MOV,action,Does the person show a peace sign? Answer yes or no.,yes|no,no
+HO_05.MOV,action,Does the person clap their hands? Answer yes or no.,yes|no,no
+HO_05.MOV,count,How many different hand gestures does the person make? Answer with a number.,0|1|2|3|4|5|6,2
+HO_05.MOV,order_letter,Which gesture does the person make first? A) open palm B) thumbs up. Answer with the letter.,a|b,a
+HO_05.MOV,order_letter,Which gesture does the person make first? A) thumbs up B) open palm. Answer with the letter.,a|b,b
+HO_05.MOV,order_letter,Which gesture does the person make last? A) open palm B) thumbs up. Answer with the letter.,a|b,b
+HO_05.MOV,order_letter,Which gesture does the person make last? A) thumbs up B) open palm. Answer with the letter.,a|b,a
+HO_05.MOV,order_open,What is the first hand gesture the person makes? Answer in two words.,palm|up,palm
+HO_05.MOV,order_open,What is the last hand gesture the person makes? Answer in two words.,palm|up,up
+HO_06.MOV,action,Does the person show a thumbs down? Answer yes or no.,yes|no,yes
+HO_06.MOV,action,Does the person show a peace sign? Answer yes or no.,yes|no,yes
+HO_06.MOV,action,Does the person show a thumbs up? Answer yes or no.,yes|no,yes
+HO_06.MOV,action,Does the person show a open palm? Answer yes or no.,yes|no,no
+HO_06.MOV,action,Does the person clap their hands? Answer yes or no.,yes|no,no
+HO_06.MOV,count,How many different hand gestures does the person make? Answer with a number.,0|1|2|3|4|5|6,3
+HO_06.MOV,order_letter,Which gesture does the person make first? A) thumbs down B) peace sign C) thumbs up. Answer with the letter.,a|b|c,a
+HO_06.MOV,order_letter,Which gesture does the person make first? A) thumbs up B) peace sign C) thumbs down. Answer with the letter.,a|b|c,c
+HO_06.MOV,order_letter,Which gesture does the person make last? A) thumbs down B) peace sign C) thumbs up. Answer with the letter.,a|b|c,c
+HO_06.MOV,order_letter,Which gesture does the person make last? A) thumbs up B) peace sign C) thumbs down. Answer with the letter.,a|b|c,a
+HO_06.MOV,order_open,What is the first hand gesture the person makes? Answer in two words.,down|peace|up,down
+HO_06.MOV,order_open,What is the last hand gesture the person makes? Answer in two words.,down|peace|up,up
+HO_07.MOV,presence,Is there a bottle in the video? Answer yes or no.,yes|no,yes
+HO_07.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+HO_07.MOV,start_end,Is the cap off the bottle at the start of the video? Answer yes or no.,yes|no,yes
+HO_07.MOV,start_end,Is the cap off the bottle at the end of the video? Answer yes or no.,yes|no,no
+HO_07.MOV,order_letter,What happens to the bottle? It goes from A) off to on B) on to off. Answer with the letter.,a|b,a
+HO_07.MOV,order_letter,What happens to the bottle? It goes from A) on to off B) off to on. Answer with the letter.,a|b,b
+HO_08.MOV,presence,Is there a laptop in the video? Answer yes or no.,yes|no,yes
+HO_08.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+HO_08.MOV,start_end,Is the laptop open at the start of the video? Answer yes or no.,yes|no,yes
+HO_08.MOV,start_end,Is the laptop open at the end of the video? Answer yes or no.,yes|no,no
+HO_08.MOV,order_letter,What happens to the laptop? It goes from A) open to closed B) closed to open. Answer with the letter.,a|b,a
+HO_08.MOV,order_letter,What happens to the laptop? It goes from A) closed to open B) open to closed. Answer with the letter.,a|b,b
+HO_09.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+HO_09.MOV,start_end,How many coins are on the table at the start of the video? Answer with a number.,0|1|2|3|4|5|6,3
+HO_09.MOV,start_end,How many coins are on the table at the end of the video? Answer with a number.,0|1|2|3|4|5|6,1
+HO_09.MOV,action,Are coins added? Answer yes or no.,yes|no,no
+HO_09.MOV,action,Are coins removed? Answer yes or no.,yes|no,yes
+HO_09.MOV,order_named,Does the number of coins on the table go up or down? Answer up or down.,up|down,down
+HO_09.MOV,order_named,Does the number of coins on the table go down or up? Answer down or up.,down|up,down
+HO_10.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+HO_10.MOV,start_end,How many cards are on the table at the start of the video? Answer with a number.,0|1|2|3|4|5|6,1
+HO_10.MOV,start_end,How many cards are on the table at the end of the video? Answer with a number.,0|1|2|3|4|5|6,3
+HO_10.MOV,action,Are cards added? Answer yes or no.,yes|no,yes
+HO_10.MOV,action,Are cards removed? Answer yes or no.,yes|no,no
+HO_10.MOV,order_named,Does the number of cards on the table go up or down? Answer up or down.,up|down,up
+HO_10.MOV,order_named,Does the number of cards on the table go down or up? Answer down or up.,down|up,up

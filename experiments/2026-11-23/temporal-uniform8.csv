@@ -1,0 +1,18 @@
+clip,question,type,answer,selector,budget,view,program,pred_temporal,detail,temporal_s
+IMG_6524.MOV,Which object did I pick up first? A) wallet B) can. Answer with the letter.,order_letter,a,uniform,8,squash,first_last,a,first: option 0; What object is the hand holding?,190.099
+IMG_6524.MOV,Which object did I pick up first? A) can B) wallet. Answer with the letter.,order_letter,b,uniform,8,squash,first_last,b,first: option 1; What object is the hand holding?,29.166
+IMG_6524.MOV,"Which object did I pick up first, the wallet or the can?",order_named,wallet,uniform,8,squash,first_last,wallet,first: option 0; What object is the hand holding?,44.712
+IMG_6524.MOV,"Which object did I pick up first, the can or the wallet?",order_named,wallet,uniform,8,squash,first_last,wallet,first: option 1; What object is the hand holding?,106.705
+IMG_6524.MOV,What object did I pick up first? Answer with one word.,order_open,wallet,uniform,8,squash,first_last,wallet,first: option 0; What object is the hand holding?,109.862
+IMG_6524.MOV,What object did I pick up last? Answer with one word.,order_open,can,uniform,8,squash,first_last,wallet,last: option 0; What object is the hand holding?,115.882
+IMG_6525.MOV,Which object did I pick up first? A) wallet B) can. Answer with the letter.,order_letter,a,uniform,8,squash,first_last,a,first: option 0; What object is the hand holding?,110.64
+IMG_6525.MOV,Which object did I pick up first? A) can B) wallet. Answer with the letter.,order_letter,b,uniform,8,squash,first_last,b,first: option 1; What object is the hand holding?,53.356
+IMG_6525.MOV,"Which object did I pick up first, the wallet or the can?",order_named,wallet,uniform,8,squash,first_last,wallet,first: option 0; What object is the hand holding?,50.371
+IMG_6525.MOV,"Which object did I pick up first, the can or the wallet?",order_named,wallet,uniform,8,squash,first_last,wallet,first: option 1; What object is the hand holding?,101.768
+IMG_6525.MOV,What object did I pick up first? Answer with one word.,order_open,wallet,uniform,8,squash,first_last,wallet,first: option 0; What object is the hand holding?,77.313
+IMG_6525.MOV,What object did I pick up last? Answer with one word.,order_open,wallet,uniform,8,squash,first_last,can,last: option 1; What object is the hand holding?,75.769
+IMG_6526.MOV,Which object did I pick up first? A) wallet B) can. Answer with the letter.,order_letter,b,uniform,8,squash,first_last,a,first: option 0; What object is the hand holding?,121.935
+IMG_6526.MOV,Which object did I pick up first? A) can B) wallet. Answer with the letter.,order_letter,a,uniform,8,squash,first_last,b,first: option 1; What object is the hand holding?,127.242
+IMG_6526.MOV,"Which object did I pick up first, the wallet or the can?",order_named,can,uniform,8,squash,first_last,wallet,first: option 0; What object is the hand holding?,104.79
+IMG_6526.MOV,"Which object did I pick up first, the can or the wallet?",order_named,can,uniform,8,squash,first_last,wallet,first: option 1; What object is the hand holding?,133.543
+IMG_6526.MOV,What object did I pick up first? Answer with one word.,order_open,can,uniform,8,squash,first_last,wallet,first: option 0; What object is the hand holding?,71.02

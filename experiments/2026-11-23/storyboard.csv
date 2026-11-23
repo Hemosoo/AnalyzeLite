@@ -1,0 +1,38 @@
+clip,type,question,choices,answer,model,selector,budget,view,output,pred_generate,pred_choice,scores,tokens,time_directional,pred_rev
+IMG_6524.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.214, -1.659]",381,0,
+IMG_6524.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.188, -1.772]",381,0,
+IMG_6524.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,SmolVLM2-500M,uniform,4,storyboard,No.,no,no,"[-2.757, -0.067]",381,0,
+IMG_6524.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.466, -0.994]",380,0,
+IMG_6524.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,yes,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.259, -1.494]",380,0,
+IMG_6524.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.428, -1.064]",380,0,
+IMG_6524.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2,SmolVLM2-500M,uniform,4,storyboard,1.,1,1,"[-0.922, -1.321, -2.281]",381,0,
+IMG_6524.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,a,SmolVLM2-500M,uniform,4,storyboard,B),b,b,"[-2.719, -0.07]",388,1,b
+IMG_6524.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,b,SmolVLM2-500M,uniform,4,storyboard,B),b,b,"[-1.018, -0.449]",388,1,b
+IMG_6524.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,wallet,SmolVLM2-500M,uniform,4,storyboard,The wallet,wallet,wallet,"[-0.55, -3.213]",382,1,wallet
+IMG_6524.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,wallet,SmolVLM2-500M,uniform,4,storyboard,The can,can,can,"[-0.945, -1.494]",382,1,can
+IMG_6524.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,wallet,SmolVLM2-500M,uniform,4,storyboard,CELLSUS can.,can,can,"[-9.338, -2.787]",381,1,can
+IMG_6524.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,can,SmolVLM2-500M,uniform,4,storyboard,CELLSUS can.,can,can,"[-9.381, -3.022]",381,1,can
+IMG_6525.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.084, -2.536]",381,0,
+IMG_6525.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.309, -1.333]",381,0,
+IMG_6525.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,SmolVLM2-500M,uniform,4,storyboard,No.,no,no,"[-3.315, -0.038]",381,0,
+IMG_6525.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.523, -0.905]",380,0,
+IMG_6525.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,no,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.302, -1.355]",380,0,
+IMG_6525.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.382, -1.155]",380,0,
+IMG_6525.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,1,SmolVLM2-500M,uniform,4,storyboard,1.,1,1,"[-0.871, -1.368, -2.206]",381,0,
+IMG_6525.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,a,SmolVLM2-500M,uniform,4,storyboard,B),b,b,"[-2.488, -0.089]",388,1,b
+IMG_6525.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,b,SmolVLM2-500M,uniform,4,storyboard,B),b,b,"[-1.279, -0.326]",388,1,b
+IMG_6525.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,wallet,SmolVLM2-500M,uniform,4,storyboard,The wallet,wallet,wallet,"[-0.724, -2.885]",382,1,wallet
+IMG_6525.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,wallet,SmolVLM2-500M,uniform,4,storyboard,The can,can,can,"[-0.873, -1.769]",382,1,can
+IMG_6525.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,wallet,SmolVLM2-500M,uniform,4,storyboard,CELSIUS.,,can,"[-9.551, -4.603]",381,1,can
+IMG_6525.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,wallet,SmolVLM2-500M,uniform,4,storyboard,mouse.,,can,"[-9.894, -5.623]",381,1,can
+IMG_6526.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.113, -2.256]",381,0,
+IMG_6526.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.466, -0.995]",381,0,
+IMG_6526.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no,SmolVLM2-500M,uniform,4,storyboard,No.,no,no,"[-2.722, -0.069]",381,0,
+IMG_6526.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes,SmolVLM2-500M,uniform,4,storyboard,No.,no,no,"[-0.727, -0.667]",380,0,
+IMG_6526.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,yes,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.278, -1.427]",380,0,
+IMG_6526.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no,SmolVLM2-500M,uniform,4,storyboard,Yes.,yes,yes,"[-0.379, -1.162]",380,0,
+IMG_6526.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2,SmolVLM2-500M,uniform,4,storyboard,1.,1,1,"[-0.708, -1.359, -2.272]",381,0,
+IMG_6526.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,b,SmolVLM2-500M,uniform,4,storyboard,B),b,b,"[-2.323, -0.105]",388,1,b
+IMG_6526.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,a,SmolVLM2-500M,uniform,4,storyboard,B),b,b,"[-0.842, -0.564]",388,1,b
+IMG_6526.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,can,SmolVLM2-500M,uniform,4,storyboard,The wallet,wallet,wallet,"[-0.674, -2.374]",382,1,wallet
+IMG_6526.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,can,SmolVLM2-500M,uniform,4,storyboard,The can,can,can,"[-0.877, -1.648]",382,1,can

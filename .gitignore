@@ -5,3 +5,4 @@ __pycache__/
 *.mp4
 .DS_Store
 !clips/*.MOV
+runs/

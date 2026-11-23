@@ -1,0 +1,11 @@
+clip,kind,events,still,absent
+HO_01.MOV,pick,mug|keys,phone,banana
+HO_02.MOV,pick,keys|mug,phone,banana
+HO_03.MOV,pick,notebook,pen|cup,banana
+HO_04.MOV,pick,pen|cup|notebook,phone,banana
+HO_05.MOV,gesture,open palm|thumbs up,,
+HO_06.MOV,gesture,thumbs down|peace sign|thumbs up,,
+HO_07.MOV,state,bottle|off|on|Is the cap off the bottle?|put on,,banana
+HO_08.MOV,state,laptop|open|closed|Is the laptop open?|close,,banana
+HO_09.MOV,count,coins|3|1|on the table,,banana
+HO_10.MOV,count,cards|1|3|on the table,,banana
