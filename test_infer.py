@@ -9,7 +9,7 @@ import numpy as np
 import frames as F
 from questions import is_time_directional, letter_permutations, options
 from run_eval import score
-from temporal import first_last, order_from_scores, start_end
+from temporal import first_last, start_end
 
 assert score("The wallet, then the can.", "can|wallet") == "wallet"  # first mention wins
 assert score("B)", "a|b") == "b"
@@ -24,7 +24,6 @@ assert start_end("Is the cap on the bottle at the end of the video? Answer yes o
     "last", "Is the cap on the bottle? Answer yes or no.")
 assert first_last(q) == "first" and first_last("Is the cap on at the end of the video?") is None
 # option 1 peaks in the first frame, option 0 in the last
-assert order_from_scores(np.log(np.array([[0.2, 0.8], [0.5, 0.5], [0.9, 0.1]])), "first") == 1
 
 with tempfile.TemporaryDirectory() as d:
     path = os.path.join(d, "count.mp4")

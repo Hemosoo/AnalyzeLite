@@ -49,10 +49,13 @@ class Storyboard:
                             images_kwargs={"size": {"longest_edge": side}})
         ids, px = out["input_ids"], out["pixel_values"]
         feats = eng.encode(px, [key + (j,) for j in range(px.shape[1])])
-        logits, cache = eng.prompt_state(ids, feats, key)
-        res = {"scores": eng.score(logits, cache, opts), "tokens": ids.shape[1]}
-        if generate:
-            res["output"] = eng.greedy(logits, cache)
+        logits, cache, keep = eng.prompt_state(ids, feats, key)
+        try:
+            res = {"scores": eng.score(logits, cache, opts), "tokens": ids.shape[1]}
+            if generate:
+                res["output"] = eng.greedy(logits, cache)
+        finally:
+            eng.restore(cache, keep)
         return res
 
 

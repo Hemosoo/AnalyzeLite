@@ -45,6 +45,12 @@ struct AskView: View {
     @State private var selector = FrameSelector.segments
     @State private var k = 8
     @State private var compare = true
+    @State private var adaptive = true
+    @State private var adaptiveSelector = FrameSelector.scenes
+    @State private var secondLook = SecondLook.otherHalf
+    @State private var threshold = VideoQA.defaultThreshold
+    @State private var adaptiveAnswer: AdaptiveAnswer?
+    @State private var adaptiveThumbs = [CGImage]()
     @State private var question = "Which object did I pick up first? A) wallet B) can. Answer with the letter."
     @State private var answers = [Answered]()
     @State private var busy = false
@@ -79,14 +85,29 @@ struct AskView: View {
                 } header: { Text("Clip") }
 
                 Section {
-                    Picker("Frames", selection: $selector) {
-                        ForEach(FrameSelector.allCases) { Text($0.label).tag($0) }
+                    Toggle("Adaptive algorithm", isOn: $adaptive)
+                    if adaptive {
+                        Picker("First look", selection: $adaptiveSelector) {
+                            ForEach([FrameSelector.uniform, .scenes]) { Text("4 of 8 \($0.label.lowercased())").tag($0) }
+                        }
+                        Picker("Second look", selection: $secondLook) {
+                            ForEach(SecondLook.allCases) { Text($0.label).tag($0) }
+                        }
+                        Stepper(String(format: "Second look below a %.2f gap", threshold), value: $threshold, in: 0 ... 3, step: 0.05)
+                    } else {
+                        Picker("Frames", selection: $selector) {
+                            ForEach(FrameSelector.allCases) { Text($0.label).tag($0) }
+                        }
+                        Picker("Budget", selection: $k) {
+                            ForEach([4, 8, 16], id: \.self) { Text("\($0) frames").tag($0) }
+                        }.pickerStyle(.segmented)
+                        if selector != .uniform { Toggle("Also run uniform, side by side", isOn: $compare) }
                     }
-                    Picker("Budget", selection: $k) {
-                        ForEach([4, 8, 16], id: \.self) { Text("\($0) frames").tag($0) }
-                    }.pickerStyle(.segmented)
-                    if selector != .uniform { Toggle("Also run uniform, side by side", isOn: $compare) }
-                } header: { Text("Frame selection") }
+                } header: { Text("Frame selection") } footer: {
+                    if adaptive {
+                        Text("Looks at 4 frames first; start/end questions use that end's frame, time-order questions compare the clip forward and reversed. Only if the top two answers are close does it take a second look at the other 4 and vote.")
+                    }
+                }
 
                 Section {
                     TextField("Question", text: $question, axis: .vertical).lineLimit(2 ... 4)
@@ -111,6 +132,7 @@ struct AskView: View {
                 }
 
                 if let error { Section { Text(error).foregroundStyle(.red) } }
+                if let a = adaptiveAnswer { AdaptiveCard(a: a, thumbs: adaptiveThumbs) }
                 ForEach(answers) { a in AnswerCard(a: a, duration: a.result.frames.info.duration) }
             }
             .navigationTitle("AnalyzeLite")
@@ -125,6 +147,7 @@ struct AskView: View {
     private func setClip(_ url: URL) {
         clip = url
         answers = []
+        adaptiveAnswer = nil
         player.replaceCurrentItem(with: AVPlayerItem(url: url))
     }
 
@@ -134,6 +157,18 @@ struct AskView: View {
         error = nil
         defer { busy = false }
         answers = []
+        adaptiveAnswer = nil
+        if adaptive {
+            do {
+                let a = try await qa.askAdaptive(
+                    url: clip, question: question, first: adaptiveSelector, second: secondLook, threshold: threshold)
+                adaptiveThumbs = await qa.thumbnails(clip, indices: a.usedIndices, fps: a.frames.fps)
+                adaptiveAnswer = a
+            } catch {
+                self.error = error.localizedDescription
+            }
+            return
+        }
         let runs = selector != .uniform && compare ? [FrameSelector.uniform, selector] : [selector]
         for s in runs {
             do {
@@ -161,13 +196,13 @@ struct AnswerCard: View {
             if a.result.timing.select == 0 && a.result.timing.decode == 0 {
                 Text("Follow-up: reused this clip's frames and prompt cache").font(.caption).foregroundStyle(.secondary)
             }
-            Timeline(frames: a.result.frames, duration: duration).frame(height: 44)
+            Timeline(frames: a.result.frames, duration: duration, used: a.result.usedIndices).frame(height: 44)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 4) {
                     ForEach(Array(a.thumbs.enumerated()), id: \.offset) { i, img in
                         VStack(spacing: 2) {
                             Image(decorative: img, scale: 1).resizable().scaledToFit().frame(height: 64)
-                            Text(String(format: "%.1fs", a.result.frames.times[safe: i] ?? 0))
+                            Text(String(format: "%.1fs", a.result.usedTimes[safe: i] ?? 0))
                                 .font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
                         }
                     }
@@ -184,15 +219,17 @@ struct AnswerCard: View {
             }
             .font(.caption.monospacedDigit())
         } header: {
-            Text("\(a.selector.label) · \(a.result.frames.indices.count) frames")
+            Text("\(a.selector.label) · \(a.result.slots.count) frames")
         }
     }
 }
 
-/// The clip's duration as a bar: the motion curve (adaptive selectors) and a tick per chosen frame.
+/// The clip's duration as a bar: the motion curve (adaptive selectors) and a tick per chosen frame. With
+/// `used`, the selected frames a pass didn't look at are drawn faint.
 struct Timeline: View {
     let frames: SelectedFrames
     let duration: Double
+    var used: [Int]? = nil
 
     var body: some View {
         Canvas { ctx, size in
@@ -207,7 +244,10 @@ struct Timeline: View {
                 ctx.fill(p, with: .color(.orange.opacity(0.35)))
             }
             for i in frames.indices {
-                ctx.fill(Path(CGRect(x: x(i) - 1.5, y: 0, width: 3, height: size.height)), with: .color(.accentColor))
+                let on = used?.contains(i) ?? true
+                ctx.fill(
+                    Path(CGRect(x: x(i) - 1.5, y: 0, width: 3, height: size.height)),
+                    with: .color(.accentColor.opacity(on ? 1 : 0.25)))
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 6))
@@ -218,6 +258,54 @@ extension Array {
     subscript(safe i: Int) -> Element? { indices.contains(i) ? self[i] : nil }
 }
 
+struct AdaptiveCard: View {
+    let a: AdaptiveAnswer
+    let thumbs: [CGImage]
+
+    var body: some View {
+        Section {
+            Text(a.answer).font(.title3.weight(.semibold))
+            Text(a.route.rawValue).font(.caption).foregroundStyle(.secondary)
+            if a.route != .freeText {
+                Text(
+                    a.escalated
+                        ? String(format: "Unsure after look 1 (gap %.2f < %.2f): took a second look and voted", a.confidence, a.threshold)
+                        : String(format: "Sure after look 1 (gap %.2f ≥ %.2f)", a.confidence, a.threshold)
+                ).font(.caption).foregroundStyle(.secondary)
+            }
+            ForEach(Array(a.looks.enumerated()), id: \.offset) { i, look in
+                Text("Look \(i + 1): \(look.forward.frames.motion != nil ? "scene-aware" : "uniform"), \(look.forward.slots.count) frames")
+                    .font(.caption2).foregroundStyle(.secondary)
+                Timeline(frames: look.forward.frames, duration: look.forward.frames.info.duration, used: look.forward.usedIndices)
+                    .frame(height: 28)
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 4) {
+                    ForEach(Array(thumbs.enumerated()), id: \.offset) { i, img in
+                        VStack(spacing: 2) {
+                            Image(decorative: img, scale: 1).resizable().scaledToFit().frame(height: 64)
+                            Text(String(format: "%.1fs", Double(a.usedIndices[safe: i] ?? 0) / a.frames.fps))
+                                .font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+            let t = a.timing
+            Grid(alignment: .leading, verticalSpacing: 4) {
+                GridRow { Text("End to end"); Text(String(format: "%.2f s", t.total)).bold() }
+                GridRow { Text("Select frames"); Text(String(format: "%.2f s", t.select)) }
+                GridRow { Text("Decode frames"); Text(String(format: "%.2f s", t.decode)) }
+                GridRow { Text("Encode + prefill"); Text(String(format: "%.2f s", t.prefill)) }
+                GridRow { Text("Score options"); Text(String(format: "%.2f s", t.answer)) }
+                GridRow { Text("Peak GPU memory"); Text(String(format: "%.0f MB", a.peakMemoryMB)) }
+            }
+            .font(.caption.monospacedDigit())
+        } header: {
+            Text("Adaptive · \(a.usedIndices.count) frames · \(a.looks.count == 1 ? "1 look" : "2 looks")")
+        }
+    }
+}
+
 // MARK: - Benchmark
 
 struct BenchmarkView: View {
@@ -226,6 +314,8 @@ struct BenchmarkView: View {
     @State private var selectors: Set<FrameSelector> = [.uniform, .segments]
     @State private var budgets: Set<Int> = [8]
     @State private var task: Task<Void, Never>?
+    @State private var adaptiveSelector = FrameSelector.scenes
+    @State private var benchSecond = SecondLook.otherHalf
 
     var body: some View {
         NavigationStack {
@@ -259,6 +349,25 @@ struct BenchmarkView: View {
                         .disabled(!qa.isLoaded || selectors.isEmpty || budgets.isEmpty)
                     }
                 } header: { Text("Run questions.csv on this phone") }
+                Section {
+                    Picker("First look", selection: $adaptiveSelector) {
+                        ForEach([FrameSelector.uniform, .scenes]) { Text("4 of 8 \($0.label.lowercased())").tag($0) }
+                    }
+                    Picker("Second look", selection: $benchSecond) {
+                        ForEach(SecondLook.allCases) { Text($0.label).tag($0) }
+                    }
+                    Button("Run the adaptive algorithm") {
+                        task = Task {
+                            await bench.runAdaptive(
+                                qa: qa, first: adaptiveSelector, second: benchSecond,
+                                threshold: adaptiveSelector == .uniform && benchSecond == .scenes
+                                    ? VideoQA.speedThreshold : VideoQA.defaultThreshold)
+                        }
+                    }
+                    .disabled(!qa.isLoaded || bench.running)
+                } header: { Text("Adaptive algorithm") } footer: {
+                    Text("Each question cold, as a first question about a clip. Writes phone-adaptive-*.csv.")
+                }
                 if !bench.summary.isEmpty {
                     Section("Summary") {
                         Text(bench.summary).font(.caption.monospaced())

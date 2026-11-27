@@ -35,11 +35,15 @@ struct QAResult: Sendable {
     let answer: String  // the free-text answer, or the best option when generation is off
     let generated: String?  // greedy free text, when generated
     let scores: [Double]?  // log-probability of each option, when options were given
-    let frames: SelectedFrames
+    let frames: SelectedFrames  // the clip's whole selection
+    let slots: [Int]  // which of its frames this pass looked at (positions in frames.indices)
+    let reversed: Bool  // the frames were shown in reverse order
     let timing: Timing
     let peakMemoryMB: Double
     let promptTokens: Int
     var groundedFrame: Int? = nil  // set when a start/end question was asked about one frame
+    var usedIndices: [Int] { slots.map { frames.indices[$0] } }
+    var usedTimes: [Double] { slots.map { frames.times[$0] } }
 }
 
 /// The prompt text the Python SmolVLM processor builds for a video question (see processing_smolvlm.py).
@@ -87,15 +91,24 @@ final class PromptCache: @unchecked Sendable {
     var kv: [any KVCache] = []
 }
 
-/// The clip, frames and prompt cache of the last question, so a follow-up skips frame selection, decoding,
-/// the vision encoder and the frames' part of the prompt.
-struct ClipSession {
+/// The clip, frames and prompt caches of the last question, so a follow-up skips frame selection, decoding,
+/// the vision encoder and the frames' part of the prompt. Frames are decoded only when a pass first needs
+/// them, so a question answered from the first 4 of 8 selected frames never decodes the other 4.
+@MainActor
+final class ClipSession {
     let url: URL
     let selector: FrameSelector
     let k: Int
     let frames: SelectedFrames
-    let images: [CIImage]
-    let cache = PromptCache()
+    var images: [Int: CIImage] = [:]  // decoded frames, by position in frames.indices
+    var caches: [String: PromptCache] = [:]  // by which frames, in which order
+
+    init(url: URL, selector: FrameSelector, k: Int, frames: SelectedFrames) {
+        self.url = url
+        self.selector = selector
+        self.k = k
+        self.frames = frames
+    }
 }
 
 private let startEnd = #/(?i),?\s*\b(?:at|in) the (start|beginning|end) of the video\b/#
@@ -140,9 +153,14 @@ final class VideoQA {
     /// cache for the longest shared token prefix (the frames), so only the new question is run. With
     /// `grounding`, a question about the start or end of the video is asked about the first or last chosen
     /// frame alone, because the model can't tell frame order apart (see the report).
+    ///
+    /// `slots` asks about only some of the k selected frames (positions in the selection, e.g. [0, 2, 4, 6]);
+    /// `reverse` shows them in reverse order under the same timestamps, as run_eval.py does for the
+    /// backwards contrast.
     func ask(
         url: URL, question: String, selector: FrameSelector, k: Int, options: [[String]]? = nil,
-        generate: Bool = true, grounding: Bool = true, reuse: Bool = true, maxTokens: Int = 64
+        generate: Bool = true, grounding: Bool = true, reuse: Bool = true, maxTokens: Int = 64,
+        slots: [Int]? = nil, reverse: Bool = false
     ) async throws -> QAResult {
         guard let container else { throw QAError.notLoaded }
         var timing = Timing()
@@ -153,22 +171,35 @@ final class VideoQA {
         if reuse, let s = sessions[key], s.url == url {
             current = s
         } else {
-            var t = clock.now
+            let t = clock.now
             let sel = try await selectFrames(url, selector: selector, k: k)
             timing.select = (clock.now - t).seconds
-            t = clock.now
-            let images = try await readFrames(url, indices: sel.indices, fps: sel.fps)
-            timing.decode = (clock.now - t).seconds
-            current = ClipSession(url: url, selector: selector, k: k, frames: sel, images: images)
+            current = ClipSession(url: url, selector: selector, k: k, frames: sel)
             if sessions.values.contains(where: { $0.url != url }) { sessions = [:] }  // a new clip: drop the old one
             sessions[key] = current
         }
+        let all = Array(current.frames.indices.indices)
+        let picked = (slots ?? all).filter { all.contains($0) }
+        let missing = picked.filter { current.images[$0] == nil }
+        if !missing.isEmpty {
+            let t = clock.now
+            let decoded = try await readFrames(
+                url, indices: missing.map { current.frames.indices[$0] }, fps: current.frames.fps)
+            for (j, image) in zip(missing, decoded) { current.images[j] = image }
+            timing.decode = (clock.now - t).seconds
+        }
 
         // Start/end grounding: one frame, the time phrase removed, no prompt cache (a short prompt anyway).
-        var images = current.images
-        var times = current.frames.times
+        var images = picked.map { current.images[$0]! }
+        var times = picked.map { current.frames.times[$0] }
         var text = question
-        var promptCache: PromptCache? = reuse ? current.cache : nil
+        var promptCache: PromptCache? = nil
+        if reuse {
+            let cacheKey = picked.map(String.init).joined(separator: ",") + (reverse ? " reversed" : "")
+            let pc = current.caches[cacheKey] ?? PromptCache()
+            current.caches[cacheKey] = pc
+            promptCache = pc
+        }
         var groundedFrame: Int? = nil
         if grounding, let g = startEndGrounding(question) {
             let j = g.last ? images.count - 1 : 0
@@ -176,8 +207,9 @@ final class VideoQA {
             times = [times[j]]
             text = g.question
             promptCache = nil
-            groundedFrame = current.frames.indices[j]
+            groundedFrame = current.frames.indices[picked[j]]
         }
+        if reverse { images.reverse() }  // same timestamps, frames in reverse order
 
         let prompt = videoPrompt(
             question: text, times: times, duration: Double(current.frames.info.frameCount) / current.frames.fps)
@@ -276,9 +308,12 @@ final class VideoQA {
             answer = options[best][0]
         }
         return QAResult(
-            answer: answer, generated: generated, scores: scores, frames: current.frames, timing: timing,
-            peakMemoryMB: peak, promptTokens: nTokens, groundedFrame: groundedFrame)
+            answer: answer, generated: generated, scores: scores, frames: current.frames, slots: picked,
+            reversed: reverse, timing: timing, peakMemoryMB: peak, promptTokens: nTokens, groundedFrame: groundedFrame)
     }
+
+    /// Drop every clip's frames and prompt caches, so the next question is timed cold.
+    func forgetClips() { sessions = [:] }
 
     /// Decode frames for display (small thumbnails), off the model's critical path.
     nonisolated func thumbnails(_ url: URL, indices: [Int], fps: Double) async -> [CGImage] {

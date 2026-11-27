@@ -2,7 +2,7 @@
 
 On-device video question answering with SmolVLM2-500M: how many frames does a compact VLM need to keep its accuracy, and does choosing *which* frames help?
 
-Final results: `experiments/2026-11-23-final.md`. iPhone app: `ios/` (see `ios/README.md`).
+Final results: `experiments/2026-11-23-final.md` (how many frames), `experiments/2026-11-25-adaptive.md` (the adaptive algorithm) `experiments/2026-11-25-decompose.md` (time questions by decomposition, 85%) and `experiments/2026-11-25-general.md` (the general per-frame method on other people's videos: TVBench 41% → 55%). iPhone app: `ios/` (see `ios/README.md`).
 
 ## Setup
 
@@ -26,16 +26,21 @@ uv run analyze.py runs/results.csv --by type
 
 `run_eval.py` asks every question in `questions.csv` under each configuration (selector × frame budget × view) and logs every readout in one pass: free text (`generate`), the best-scoring allowed answer (`choice`), options averaged over orders (`perm`) and the backwards-clip contrast (`contrast`). `analyze.py` adds the cross-validated yes/no threshold (`calibrated`) and prints accuracy with clip-level bootstrap intervals, order-pair consistency and the yes-rate.
 
-Other experiments: `run_temporal.py` (start/end grounding, per-frame probing), `exp_controls.py` (no video, wrong clip), `exp_storyboard.py` (frames as one grid image), `bench_latency.py` (device latency and memory), `contact_sheet.py` (which frames each selector picks).
+`ladder.py` builds the adaptive algorithm up one idea at a time and takes each idea back out (`uv run ladder.py experiments/2026-11-25/*.csv`). A selector written `name/8.0` or `name/8.1` is one interleaved half of an 8-frame selection (the algorithm's two looks); `--scale 360` decodes at 360p; `--view contrast|sharpen|spotlight|number` are the image variants.
+
+Other experiments: `exp_controls.py` (no video, wrong clip), `exp_storyboard.py` (frames as one grid image), `bench_latency.py` (device latency and memory), `contact_sheet.py` (which frames each selector picks).
 
 ## Code
 
 | File | What it does |
 | --- | --- |
-| `frames.py` | Decoding, the four selectors (uniform, motion, segments, diverse) and the views (squash, pad, motion crop) |
+| `frames.py` | Decoding, the selectors (uniform, motion, segments, segments_stable, diverse, hybrid, …), downscaling and the views (squash, pad, motion crop, contrast, sharpen, spotlight, number) |
 | `engine.py` | SmolVLM2 with cached frame features and prompt prefix, greedy decoding and option scoring |
 | `questions.py`, `temporal.py` | Answer forms, option permutation, and the keyword rules for time questions |
-| `run_eval.py`, `analyze.py` | The evaluation grid and its summary |
+| `run_eval.py`, `analyze.py` | The evaluation grid and its summary (plus confidence gates, score ensembles, leave-one-clip-out selection) |
+| `ladder.py` | The adaptive algorithm step by step, and with each idea removed |
+| `exp_decompose.py`, `combine_decompose.py` | Per-frame checks for time questions ("is the wallet on the table?"): the 85% result |
+| `general.py`, `analyze_general.py`, `coarse_fine.py` | The automatic per-frame checks, the TVBench comparison and "look closer" |
 | `ios/AnalyzeLite` | The iPhone app (MLX Swift): same selectors, same prompt token for token |
 
 ## Test

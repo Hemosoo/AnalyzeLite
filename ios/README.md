@@ -10,6 +10,18 @@ question by question with the Mac runs.
 - **Benchmark** tab: runs `questions.csv` over the clips copied into the app's Documents folder and writes a
   results CSV you can share back to the Mac.
 
+**Adaptive algorithm** (on by default in the Ask tab; `Sources/Adaptive.swift`, write-up in
+`experiments/2026-11-25-adaptive.md`):
+1. It picks 8 scene-aware frames.
+2. It answers from 4 of them, routing by question: start/end questions use that end's frame, and time-order
+   questions compare the clip forward and reversed.
+3. Only if the top two answers are within 0.05 does it take a second look at the other 4 and add the scores.
+
+Frames are decoded at 360p. The answer card shows the route, whether it took a second look, and each look's
+frames. "First look: 4 of 8 uniform" with "Second look: 4 scene-aware frames (scan)" is the speed option,
+which only scans the clip when unsure (set the threshold to 0.20 for it, its leave-one-clip-out value). The Benchmark tab's *Run the adaptive algorithm* times every question
+cold and writes `phone-adaptive-*.csv`, with columns that line up with `ladder.py`.
+
 ## Build
 
 Needs a Mac with Xcode 16+, an iPhone on iOS 18+, and [XcodeGen](https://github.com/yonaskolb/XcodeGen).

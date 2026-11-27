@@ -1,0 +1,26 @@
+129 questions, 11 clips
+
+Building up:
+baseline: 8 uniform frames in one prompt       61.2% [52%, 71%]  temporal  48%  other  74%  frames 8.0  2nd look   0%  scanned   0%  vs baseline +0/-0 p=1.00
++1 which frames: 8 scene-aware frames          63.6% [56%, 70%]  temporal  54%  other  73%  frames 8.0  2nd look   0%  scanned 100%  vs baseline +8/-5 p=0.58
++2 where to look: question routing             63.6% [55%, 71%]  temporal  54%  other  73%  frames 8.0  2nd look   0%  scanned 100%  vs baseline +20/-17 p=0.74
++3 how many: look 1, look 2 only if unsure     67.4% [57%, 78%]  temporal  57%  other  77%  frames 4.3  2nd look   8%  scanned 100%  vs baseline +20/-12 p=0.22
+   (threshold per held-out clip: median 0.04, range 0.04-0.05)
+
+The final algorithm (1+2+3) with one idea taken out:
+final algorithm                                67.4% [57%, 78%]  temporal  57%  other  77%  frames 4.3  2nd look   8%  scanned 100%  vs baseline +20/-12 p=0.22
+  -1: uniform frames instead of scene-aware    62.8% [55%, 71%]  temporal  52%  other  73%  frames 4.5  2nd look  12%  scanned   0%  vs baseline +21/-19 p=0.87
+  -2: no routing (best-scoring answer)         60.5% [52%, 69%]  temporal  46%  other  74%  frames 4.2  2nd look   5%  scanned 100%  vs baseline +5/-6 p=1.00
+  -3: all 8 frames in one prompt               63.6% [55%, 71%]  temporal  54%  other  73%  frames 8.0  2nd look   0%  scanned 100%  vs baseline +20/-17 p=0.74
+  -3: always both looks                        65.1% [55%, 76%]  temporal  57%  other  73%  frames 8.0  2nd look   0%  scanned 100%  vs baseline +21/-16 p=0.51
+  -3: first look only (4 frames)               64.3% [54%, 76%]  temporal  52%  other  76%  frames 4.0  2nd look   0%  scanned 100%  vs baseline +18/-14 p=0.60
+
+Speed option (4: when to go adaptive): first look from uniform frames, no scan; scan only when unsure
+  4 uniform, then 4 scene-aware if unsure      62.0% [53%, 71%]  temporal  49%  other  74%  frames 5.1  2nd look  27%  scanned  27%  vs baseline +20/-19 p=1.00
+   (threshold per held-out clip: median 0.20, range 0.02-0.27)
+
+Image processing on the first look (5):
+  first look only, contrast                    62.0% [53%, 72%]  temporal  49%  other  74%  frames 4.0  2nd look   0%  scanned 100%  vs baseline +18/-17 p=1.00
+  first look only, number                      59.7% [52%, 68%]  temporal  52%  other  67%  frames 4.0  2nd look   0%  scanned 100%  vs baseline +21/-23 p=0.88
+  first look only, sharpen                     62.0% [52%, 72%]  temporal  51%  other  73%  frames 4.0  2nd look   0%  scanned 100%  vs baseline +17/-16 p=1.00
+  first look only, spotlight                   59.7% [52%, 67%]  temporal  49%  other  70%  frames 4.0  2nd look   0%  scanned 100%  vs baseline +17/-19 p=0.87

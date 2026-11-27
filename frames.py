@@ -6,11 +6,24 @@ Selectors (all return k frame indices in time order):
     segments  split the clip into k visually homogeneous segments (kernel temporal segmentation,
               dynamic programming) and take the middle frame of each: one frame per "state"
     diverse   greedy farthest-point sampling in thumbnail space: the k most mutually different frames
+    segments_stable  segments, but the stillest frame of each segment: the scene-aware selector the final
+              algorithm uses
+    uniform_stable   the stillest frame in each of k equal time slices
+    hybrid    half uniform anchors, half at motion peaks
+    name/N.p  one interleaved part of an N-frame selection (the adaptive algorithm's two looks)
 
 Views (how a selected frame is cropped before the model resizes it to 512x512):
     squash    the full frame, squashed to a square by the processor (the baseline)
     pad       the full frame letterboxed to a square, so shapes aren't distorted
     roi       a square crop around the region that moves during the clip, so small objects get more pixels
+    contrast  squash, after local contrast equalisation of brightness (CLAHE on the L channel): lifts dim
+              indoor footage and flat lighting without shifting colours
+    sharpen   squash, after an unsharp mask (radius ~1.5 px at 360p): restores edges softened by motion blur
+              and by the downscale to 512 px
+    spotlight squash, with the parts of the picture that never move during the clip dimmed to half brightness,
+              so the moving hands and objects stand out but nothing is cropped away (unlike roi)
+    number    squash, with the frame's position in the prompt (1, 2, ...) drawn large in the top-left
+              corner, so the order is visible in the pixels and not only in the timestamps
 
 Adaptive selectors need a cheap first pass over the clip (`scan`): every `stride`-th frame decoded to a
 64x36 grey thumbnail. Its cost is part of end-to-end latency.
@@ -29,6 +42,15 @@ class Scan:
     fps: float
     index: np.ndarray  # frame index of each thumbnail
     thumbs: np.ndarray  # (n, 36, 64) float32 grey thumbnails in [0, 1]
+
+    @property
+    def unsteadiness(self):
+        """How much each thumbnail differs from its neighbours (mean of the differences before and after):
+        low = the scene is still around this frame, so the frame is unlikely to be motion-blurred."""
+        d = self.diffs.mean(axis=(1, 2))
+        before = np.concatenate([[d[0]], d])
+        after = np.concatenate([d, [d[-1]]])
+        return (before + after) / 2
 
     @property
     def diffs(self):
@@ -53,8 +75,14 @@ def probe(path):
     return total, fps
 
 
+_SCANS = {}
+
+
 def scan(path, stride=3):
-    """Decode every frame, keep a grey thumbnail of every `stride`-th one."""
+    """Decode every frame, keep a grey thumbnail of every `stride`-th one.
+    Cached per process, so trying several selectors on one clip scans it once."""
+    if (path, stride) in _SCANS:
+        return _SCANS[(path, stride)]
     total, fps = probe(path)
     cap = cv2.VideoCapture(path)
     index, thumbs, i = [], [], 0
@@ -66,7 +94,9 @@ def scan(path, stride=3):
             index.append(i)
         i += 1
     cap.release()
-    return Scan(total=total, fps=fps, index=np.array(index), thumbs=np.stack(thumbs))
+    s = Scan(total=total, fps=fps, index=np.array(index), thumbs=np.stack(thumbs))
+    _SCANS[(path, stride)] = s
+    return s
 
 
 def read_frames(path, indices):
@@ -80,6 +110,22 @@ def read_frames(path, indices):
         if i in want:
             frames.append(cv2.cvtColor(cap.retrieve()[1], cv2.COLOR_BGR2RGB))
             got.append(i)
+    cap.release()
+    return np.stack(frames), got
+
+
+def read_frames_seek(path, indices):
+    """Like read_frames, but jumps to each frame instead of decoding everything before it: much faster for long
+    videos when only a few frames are needed."""
+    cap = cv2.VideoCapture(path)
+    frames, got = [], []
+    for i in sorted(int(x) for x in indices):
+        cap.set(cv2.CAP_PROP_POS_FRAMES, i)
+        ok, f = cap.read()
+        if not ok:
+            break
+        frames.append(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
+        got.append(i)
     cap.release()
     return np.stack(frames), got
 
@@ -159,15 +205,95 @@ def diverse(s: Scan, k):
     return _distinct(s.index[sorted(chosen)])
 
 
-SELECTORS = {"uniform", "motion", "segments", "diverse"}
+
+
+def _slices(s: Scan, k):
+    """Thumbnail positions split into k equal time slices."""
+    edges = np.linspace(0, len(s.index), k + 1).round().astype(int)
+    return [np.arange(edges[j], max(edges[j + 1], edges[j] + 1)).clip(0, len(s.index) - 1) for j in range(k)]
+
+
+def uniform_stable(s: Scan, k):
+    """In each of k equal time slices, the frame where the scene is stillest (least motion blur). Only the
+    central half of each slice is searched, so neighbouring picks can't bunch up at a slice boundary."""
+    u = s.unsteadiness
+    mids = [sl[len(sl) // 4 : max(len(sl) - len(sl) // 4, len(sl) // 4 + 1)] for sl in _slices(s, k)]
+    return _distinct(s.index[[sl[np.argmin(u[sl])] for sl in mids]])
+
+
+
+
+def segments_stable(s: Scan, k):
+    """Kernel temporal segmentation as in `segments`, but the stillest frame of each segment instead of its
+    middle, so each visual state is shown without blur."""
+    mids = segments(s, k)
+    pos = {int(i): j for j, i in enumerate(s.index)}
+    u = s.unsteadiness
+    # recover the segment bounds from the midpoints: halfway between neighbouring midpoints
+    m = [pos[i] for i in mids]
+    bounds = [0] + [(a + b + 1) // 2 for a, b in zip(m, m[1:])] + [len(s.index)]
+    return _distinct(s.index[[a + int(np.argmin(u[a:b])) for a, b in zip(bounds, bounds[1:]) if b > a]])
+
+
+def hybrid(s: Scan, k):
+    """Half the budget as uniform anchors (so no stretch of the clip is skipped), the other half at motion
+    quantiles (so busy moments get extra frames). A motion pick that lands in the same uniform slice as
+    an anchor and within a quarter-slice of it moves to the highest-motion thumbnail of that slice that
+    is farther away, so the two halves don't duplicate each other."""
+    a = uniform(s.total, k // 2)
+    picks = motion(s, k - k // 2)
+    slice_len = s.total / max(k // 2, 1)
+    m = s.motion
+    out = list(a)
+    for p in picks:
+        if min(abs(p - x) for x in out) >= slice_len / 4:
+            out.append(p)
+            continue
+        far = [j for j, i in enumerate(s.index) if min(abs(i - x) for x in out) >= slice_len / 4
+               and abs(i - p) <= slice_len / 2]
+        out.append(int(s.index[max(far, key=lambda j: m[j])]) if far else p)
+    return _distinct(out)
+
+
+SELECTORS = {"uniform", "uniform_stable", "motion", "segments",
+             "segments_stable", "diverse", "hybrid"}
+
+
+def valid_selector(name):
+    base = name.split("/")[0]
+    if base not in SELECTORS:
+        raise ValueError(name)
+    return name
+HEADER_ONLY = {"uniform"}
 
 
 def select(path, method, k, stride=3):
-    """Return (frame indices, Scan or None). Uniform needs only the header, so it skips the scan."""
+    """Return (frame indices, Scan or None). Uniform selectors need only the header, so they skip the scan.
+
+    "name/N.p" is one interleaved part of a larger selection: pick N frames with `name`, then keep every
+    (N/k)-th starting at position p. "segments_stable/8.0" and "/8.1" are the two 4-frame halves of the
+    8 scene-aware frames, so two 4-frame looks together see exactly the 8-frame selection."""
+    if "/" in method:
+        base, spec = method.split("/")
+        n, part = (int(x) for x in spec.split("."))
+        idx, s = select(path, base, n, stride)
+        return idx[part :: max(n // k, 1)][:k], s
     if method == "uniform":
         return uniform(probe(path)[0], k), None
     s = scan(path, stride)
-    return {"motion": motion, "segments": segments, "diverse": diverse}[method](s, k), s
+    fn = {"motion": motion, "segments": segments, "diverse": diverse, "uniform_stable": uniform_stable,
+          "segments_stable": segments_stable, "hybrid": hybrid}[method]
+    return fn(s, k), s
+
+
+def downscale(frames, short_side):
+    """Simulate a lower-resolution video: shrink frames so the short side is `short_side` px (0 = as is)."""
+    if not short_side or min(frames.shape[1:3]) <= short_side:
+        return frames
+    h, w = frames.shape[1:3]
+    f = short_side / min(h, w)
+    size = (int(round(w * f)), int(round(h * f)))
+    return np.stack([cv2.resize(x, size, interpolation=cv2.INTER_AREA) for x in frames])
 
 
 # ---------------------------------------------------------------- views
@@ -196,11 +322,56 @@ def roi_box(s: Scan, width, height, frac=0.92, margin=0.2, min_side=0.5):
     return bx, by, side
 
 
+def _clahe(x):
+    lab = cv2.cvtColor(x, cv2.COLOR_RGB2LAB)
+    lab[..., 0] = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(lab[..., 0])
+    return cv2.cvtColor(lab, cv2.COLOR_LAB2RGB)
+
+
+def _sharpen(x, sigma=1.5, amount=1.0):
+    blur = cv2.GaussianBlur(x, (0, 0), sigma)
+    return cv2.addWeighted(x, 1 + amount, blur, -amount, 0)
+
+
+def _number(x, n):
+    """Draw n in a white box with a black digit, about a sixth of the short side tall (at least ~50 px once the
+    processor squashes the frame to 512x512)."""
+    x = x.copy()
+    h, w = x.shape[:2]
+    size = max(h, w) / 6  # the long side shrinks most when squashed, so size by it
+    scale = size / 30
+    text = str(n)
+    (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale, max(int(scale * 2), 2))
+    pad = int(size * 0.2)
+    cv2.rectangle(x, (0, 0), (tw + 2 * pad, th + 2 * pad), (255, 255, 255), -1)
+    cv2.putText(x, text, (pad, th + pad), cv2.FONT_HERSHEY_SIMPLEX, scale, (0, 0, 0), max(int(scale * 2), 2), cv2.LINE_AA)
+    return x
+
+
+def spotlight_mask(s: Scan, width, height, floor=0.5):
+    """Per-pixel brightness factor in [floor, 1]: 1 where the clip moves, `floor` where it is still. From the
+    same thumbnail differences as roi_box, normalised to the 95th percentile and smoothed."""
+    act = s.diffs.mean(axis=0)
+    act = np.clip((act - np.median(act)) / (np.percentile(act, 95) - np.median(act) + 1e-6), 0, 1)
+    act = cv2.GaussianBlur(act.astype(np.float32), (0, 0), 2)
+    act = act / (act.max() + 1e-6)
+    m = cv2.resize(act, (width, height), interpolation=cv2.INTER_LINEAR)
+    return floor + (1 - floor) * m
+
+
 def apply_view(frames, view, box=None):
     """frames: (k, H, W, 3) uint8. Returns frames the processor can resize to 512x512 without distortion
-    (pad, roi) or unchanged (squash)."""
+    (pad, roi), processed (contrast, sharpen, number) or unchanged (squash)."""
     if view == "squash":
         return frames
+    if view == "contrast":
+        return np.stack([_clahe(x) for x in frames])
+    if view == "sharpen":
+        return np.stack([_sharpen(x) for x in frames])
+    if view == "number":
+        return np.stack([_number(x, j + 1) for j, x in enumerate(frames)])
+    if view == "spotlight":
+        return (frames.astype(np.float32) * box[..., None]).round().clip(0, 255).astype(np.uint8)
     if view == "pad":
         k, h, w, _ = frames.shape
         side = max(h, w)
@@ -214,4 +385,4 @@ def apply_view(frames, view, box=None):
     raise ValueError(view)
 
 
-VIEWS = {"squash", "pad", "roi"}
+VIEWS = {"squash", "pad", "roi", "contrast", "sharpen", "number", "spotlight"}

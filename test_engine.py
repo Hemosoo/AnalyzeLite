@@ -34,7 +34,7 @@ for q in qs:
 
 # the leading-space convention: " Yes" should be far likelier than "Yes" as the first answer token
 ids, px = eng.inputs(fr, meta, qs[0])
-logits, _ = eng.prompt_state(ids, eng.encode(px), None)
+logits, _, _ = eng.prompt_state(ids, eng.encode(px), None)
 lp = torch.log_softmax(logits, -1)
 for t in [" Yes", "Yes", " No", "No"]:
     print(repr(t), round(lp[eng.tok.encode(t, add_special_tokens=False)[0]].item(), 2))

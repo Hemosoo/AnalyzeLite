@@ -100,6 +100,61 @@ final class Benchmark {
         } ?? []
     }
 
+    /// The adaptive algorithm (Adaptive.swift) over questions.csv, each question cold (no frames or caches
+    /// kept from the previous one), so latency is what a first question about a clip costs.
+    func runAdaptive(qa: VideoQA, first: FrameSelector, second: SecondLook, threshold: Double) async {
+        let clips = Set(availableClips())
+        let qs = loadQuestions().filter { clips.contains($0.clip) }
+        guard !qs.isEmpty else {
+            summary = "No clips from questions.csv found in Documents. Copy them in with the Files app."
+            return
+        }
+        running = true
+        defer { running = false }
+        let url = Self.documents.appendingPathComponent("phone-adaptive-\(Int(Date().timeIntervalSince1970)).csv")
+        var lines = [
+            "clip,type,question,choices,answer,first_look,second_look,threshold,route,confidence,escalated,frame_idx,pred,correct,select_s,decode_s,prefill_s,answer_s,latency_s,peak_mb"
+        ]
+        var n = 0, right = 0, escalated = 0, frames = 0, latency = 0.0
+        for (i, q) in qs.enumerated() {
+            if Task.isCancelled { break }
+            let choices = q.choices.split(separator: "|").map(String.init)
+            do {
+                qa.forgetClips()
+                let a = try await qa.askAdaptive(
+                    url: Self.documents.appendingPathComponent(q.clip), question: q.question, first: first,
+                    second: second, threshold: threshold, options: choices.map(surfaceForms))
+                let pred = choices[a.best]
+                let t = a.timing
+                lines.append(
+                    [
+                        q.clip, q.type, q.question, q.choices, q.answer, first.rawValue, second.rawValue, "\(threshold)",
+                        a.route.rawValue, String(format: "%.3f", a.confidence), a.escalated ? "1" : "0",
+                        a.usedIndices.map(String.init).joined(separator: " "), pred, pred == q.answer ? "1" : "0",
+                        String(format: "%.3f", t.select), String(format: "%.3f", t.decode),
+                        String(format: "%.3f", t.prefill), String(format: "%.3f", t.answer),
+                        String(format: "%.3f", t.total), String(format: "%.0f", a.peakMemoryMB),
+                    ].map(csvField).joined(separator: ","))
+                n += 1
+                right += pred == q.answer ? 1 : 0
+                escalated += a.escalated ? 1 : 0
+                frames += a.usedIndices.count
+                latency += t.total
+                log.insert("\(pred == q.answer ? "✓" : "✗") adaptive \(q.clip): \(pred)\(a.escalated ? " (2 looks)" : "")", at: 0)
+            } catch {
+                log.insert("error \(q.clip): \(error.localizedDescription)", at: 0)
+            }
+            progress = Double(i + 1) / Double(qs.count)
+            try? lines.joined(separator: "\n").write(to: url, atomically: true, encoding: .utf8)
+        }
+        resultURL = url
+        let d = Double(max(n, 1))
+        summary = String(
+            format: "Adaptive (%@ then %@, threshold %.2f): %.0f%% right, second look on %.0f%%, %.1f frames, %.2f s/question",
+            first.label, second.label, threshold, 100 * Double(right) / d, 100 * Double(escalated) / d, Double(frames) / d,
+            latency / d)
+    }
+
     func run(qa: VideoQA, selectors: [FrameSelector], budgets: [Int]) async {
         let clips = Set(availableClips())
         let qs = loadQuestions().filter { clips.contains($0.clip) }

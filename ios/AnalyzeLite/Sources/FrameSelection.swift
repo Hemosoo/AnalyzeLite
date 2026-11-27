@@ -1,18 +1,20 @@
 // Frame selection on the phone. A line-for-line port of frames.py so the phone and the Python evaluation
-// pick the same frames: uniform, motion, segments (kernel temporal segmentation) and diverse.
+// pick the same frames: uniform, motion, segments (kernel temporal segmentation), scenes (the stillest frame
+// of each segment, frames.segments_stable) and diverse.
 
 import AVFoundation
 import Accelerate
 import CoreImage
 
 enum FrameSelector: String, CaseIterable, Identifiable, Sendable {
-    case uniform, motion, segments, diverse
+    case uniform, motion, segments, scenes, diverse
     var id: String { rawValue }
     var label: String {
         switch self {
         case .uniform: "Uniform"
         case .motion: "Motion"
         case .segments: "Segments"
+        case .scenes: "Scenes (stillest frame)"
         case .diverse: "Diverse"
         }
     }
@@ -41,6 +43,20 @@ struct ClipScan: Sendable {
         }
         let floor = percentile(d, 20)
         return [0] + d.map { max($0 - floor, 0) }
+    }
+
+    /// How much each thumbnail differs from its neighbours (mean of the differences before and after, no noise
+    /// floor): low = the scene is still around this frame, so it is unlikely to be motion-blurred.
+    var unsteadiness: [Double] {
+        guard thumbs.count > 1 else { return [0] }
+        var d = [Double]()
+        for i in 1 ..< thumbs.count {
+            var diff = [Float](repeating: 0, count: thumbs[i].count)
+            vDSP.subtract(thumbs[i], thumbs[i - 1], result: &diff)
+            d.append(Double(vDSP.meanMagnitude(diff)))
+        }
+        let before = [d[0]] + d, after = d + [d[d.count - 1]]
+        return zip(before, after).map { ($0 + $1) / 2 }
     }
 }
 
@@ -191,6 +207,25 @@ func selectSegments(_ s: ClipScan, k kIn: Int) -> [Int] {
     return distinct(mids.reversed().map { s.index[$0] })
 }
 
+/// Segments as in `selectSegments`, but the stillest frame of each segment instead of its middle, so each visual
+/// state is shown without blur. Segment bounds are recovered halfway between neighbouring midpoints.
+func selectScenes(_ s: ClipScan, k: Int) -> [Int] {
+    let mids = selectSegments(s, k: k)
+    var pos = [Int: Int]()
+    for (j, i) in s.index.enumerated() { pos[i] = j }
+    let m = mids.compactMap { pos[$0] }
+    let u = s.unsteadiness
+    var bounds = [0]
+    for (a, b) in zip(m, m.dropFirst()) { bounds.append((a + b + 1) / 2) }
+    bounds.append(s.index.count)
+    var picks = [Int]()
+    for (a, b) in zip(bounds, bounds.dropFirst()) where b > a {
+        let j = (a ..< b).min { u[$0] < u[$1] }!
+        picks.append(s.index[j])
+    }
+    return distinct(picks)
+}
+
 /// Greedy farthest-point sampling in thumbnail space, starting from the first frame.
 func selectDiverse(_ s: ClipScan, k: Int) -> [Int] {
     let x = centred(s)
@@ -207,8 +242,10 @@ func selectDiverse(_ s: ClipScan, k: Int) -> [Int] {
 
 // MARK: - decoding the chosen frames
 
-/// Full frames (display orientation) at the given frame indices.
-func readFrames(_ url: URL, indices: [Int], fps: Double, maxSide: CGFloat = 1024) async throws -> [CIImage] {
+/// Frames (display orientation) at the given frame indices, decoded at most `maxSide` px on the long side.
+/// 640 is 360p for a 16:9 clip: still more than the 512x288 the model sees (Python: --scale 360 scored the
+/// same as full resolution), and the decoder has a ninth of the 1080p pixels to produce.
+func readFrames(_ url: URL, indices: [Int], fps: Double, maxSide: CGFloat = 640) async throws -> [CIImage] {
     let gen = AVAssetImageGenerator(asset: AVURLAsset(url: url))
     gen.appliesPreferredTrackTransform = true
     gen.requestedTimeToleranceBefore = .zero
@@ -246,6 +283,7 @@ func selectFrames(_ url: URL, selector: FrameSelector, k: Int, stride: Int = 3) 
         switch selector {
         case .motion: selectMotion(s, k: k)
         case .segments: selectSegments(s, k: k)
+        case .scenes: selectScenes(s, k: k)
         case .diverse: selectDiverse(s, k: k)
         case .uniform: []
         }

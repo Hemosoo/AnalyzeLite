@@ -72,6 +72,26 @@ def metadata(fps, total, indices):
     return VideoMetadata(total_num_frames=total, fps=fps, duration=total / fps, frames_indices=list(indices))
 
 
+def video_prompt(question, indices, fps, total, style="default", seq_len=64):
+    """The SmolVLM2 video prompt as text (the same string the processor and the iPhone app build)."""
+    from num2words import num2words
+
+    n = len(indices)
+    d = int(total / fps)
+    img = "<fake_token_around_image><global-img>" + "<image>" * seq_len + "<fake_token_around_image>"
+    s = (f"<|im_start|>User: You are provided the following series of {num2words(n)} frames from a "
+         f"{d // 3600}:{(d % 3600) // 60:02d}:{d % 60:02d} [H:MM:SS] video.\n")
+    for j, i in enumerate(indices):
+        t = int(i / fps)
+        stamp = f"{t // 60:02d}:{t % 60:02d}"
+        if style == "ordinal":
+            where = ", start" if j == 0 else ", end" if j == n - 1 else ""
+            s += f"\nFrame {j + 1} of {n} ({stamp}{where}):" + img
+        else:
+            s += f"\nFrame from {stamp}:" + img
+    return s + "\n\n" + question + "<end_of_utterance>\nAssistant:"
+
+
 class Engine:
     def __init__(self, model_id=MODEL, device=None, dtype=torch.float32, cache_prefix=True):
         self.device = device or default_device()
@@ -85,17 +105,24 @@ class Engine:
         self.stop = set(eos if isinstance(eos, list) else [eos])
         self.features = {}  # frame key -> (64, hidden) features
         self.cache_prefix = cache_prefix
+        self.tokens_run = 0
+        self.frames_encoded = 0
         self._prefix = {}  # feature key tuple -> (token ids, KV cache after those ids); the last few frame sets
 
     # ------------------------------------------------------------ inputs
 
-    def inputs(self, frames, meta, question):
-        """Token ids and pixel values for one question about frames (k, H, W, 3) uint8, exactly as the
-        processor builds them for the baseline."""
+    def inputs(self, frames, meta, question, style="default"):
+        """Token ids and pixel values for one question about frames (k, H, W, 3) uint8. style "default" is
+        exactly what the processor builds; "ordinal" also numbers the frames and marks the first and last:
+        "Frame 1 of 4 (start, 00:01):" instead of "Frame from 00:01:"."""
         messages = [{"role": "user", "content": [{"type": "video"}, {"type": "text", "text": question}]}]
         prompt = self.processor.apply_chat_template(messages, add_generation_prompt=True)
         out = self.processor(text=prompt, videos=[[frames]], video_metadata=[meta], return_tensors="pt")
-        return out["input_ids"], out["pixel_values"]
+        if style == "default":
+            return out["input_ids"], out["pixel_values"]
+        text = video_prompt(question, list(meta.frames_indices), meta.fps, meta.total_num_frames, style)
+        ids = self.tok(text, add_special_tokens=True, return_tensors="pt")["input_ids"]
+        return ids, out["pixel_values"]
 
     @torch.no_grad()
     def encode(self, pixel_values, keys=None):
@@ -106,6 +133,7 @@ class Engine:
             if key is None or key not in self.features:
                 px = pixel_values[:, j : j + 1].to(self.device, self.dtype)
                 f = self.model.model.get_image_features(px, return_dict=True).pooler_output[0]
+                self.frames_encoded += 1  # work counter: frames through the vision encoder
                 if key is None:
                     feats.append(f)
                     continue
@@ -123,32 +151,43 @@ class Engine:
             from transformers.modeling_outputs import BaseModelOutputWithPooling
 
             mm = {"image": BaseModelOutputWithPooling(pooler_output=[feats])}
+        self.tokens_run += ids.shape[1]  # work counter: tokens through the language model
         out = self.model(
             input_ids=ids.to(self.device), mm_encoder_outputs=mm, past_key_values=cache, use_cache=True, logits_to_keep=1
         )
         return out.logits[0, -1].float(), out.past_key_values
 
     def prompt_state(self, ids, feats, feat_key):
-        """Logits for the first answer token and the KV cache after the whole prompt.
+        """Logits for the first answer token, the KV cache after the whole prompt, and how to restore it.
 
-        If the previous call used the same frames, the shared prefix (everything up to where the token ids
-        first differ, i.e. the frames) is taken from its cache and only the rest is run."""
+        If an earlier call used the same frames, its cache is trimmed back to the prefix the two prompts share
+        (everything up to where the token ids first differ, i.e. the frames) and only the rest is run. The
+        cache is reused in place, not copied: call `restore` when done with it."""
         img = self.model.config.image_token_id
         last_img = int((ids[0] == img).nonzero().max()) + 1 if (ids[0] == img).any() else 0
         p = self._prefix.get(feat_key) if self.cache_prefix and feat_key else None
         if p is not None:
-            n = min(len(p[0]), ids.shape[1] - 1)
-            lcp = int(np.argmin(np.append(p[0][:n] == ids[0, :n].numpy(), False)))
+            stored, cache = p
+            n = min(len(stored), ids.shape[1] - 1)
+            lcp = int(np.argmin(np.append(stored[:n] == ids[0, :n].numpy(), False)))
             if lcp >= last_img:
-                cache = copy.deepcopy(p[1])
                 cache.crop(lcp - cache.get_seq_length())  # negative: number of tokens to drop
-                return self._run(ids[:, lcp:], None, cache)
+                self._prefix[feat_key] = (stored[:lcp], cache)
+                logits, cache = self._run(ids[:, lcp:], None, cache)
+                return logits, cache, lcp
+            del self._prefix[feat_key]
         logits, cache = self._run(ids, feats, None)
         if self.cache_prefix and feat_key:
-            if len(self._prefix) >= 4:
+            if len(self._prefix) >= 6:
                 self._prefix.pop(next(iter(self._prefix)))
-            self._prefix[feat_key] = (ids[0].numpy(), copy.deepcopy(cache))
-        return logits, cache
+            self._prefix[feat_key] = (ids[0].numpy(), cache)
+            return logits, cache, ids.shape[1]
+        return logits, cache, None
+
+    @staticmethod
+    def restore(cache, length):
+        if length is not None:
+            cache.crop(length - cache.get_seq_length())
 
     def greedy(self, logits, cache, max_new_tokens=64):
         out = []
@@ -166,11 +205,11 @@ class Engine:
         ids = self.tok.encode(" " + text, add_special_tokens=False)
         lp = torch.log_softmax(logits, -1)[ids[0]].item()
         if len(ids) > 1:
-            out = self.model(
-                input_ids=torch.tensor([ids[:-1]], device=self.device),
-                past_key_values=copy.deepcopy(cache),
-                use_cache=True,
-            )
+            n = cache.get_seq_length()
+            self.tokens_run += len(ids) - 1
+            with torch.no_grad():
+                out = self.model(input_ids=torch.tensor([ids[:-1]], device=self.device), past_key_values=cache, use_cache=True)
+            cache.crop(n - cache.get_seq_length())  # roll back the tokens just added
             lps = torch.log_softmax(out.logits[0].float(), -1)
             lp += sum(lps[i, ids[i + 1]].item() for i in range(len(ids) - 1))
         return lp
@@ -181,18 +220,21 @@ class Engine:
 
     # ------------------------------------------------------------ one question
 
-    def answer(self, frames, meta, question, keys=None, options=None, generate=True):
+    def answer(self, frames, meta, question, keys=None, options=None, generate=True, style="default"):
         """Ask one question. Returns dict(output, scores, timing). `keys` (one per frame) enable caching."""
         t0 = time.perf_counter()
-        ids, px = self.inputs(frames, meta, question)
+        ids, px = self.inputs(frames, meta, question, style)
         feats = self.encode(px, keys)
         t1 = time.perf_counter()
-        logits, cache = self.prompt_state(ids, feats, tuple(keys) if keys else None)
+        logits, cache, keep = self.prompt_state(ids, feats, tuple(keys) if keys else None)
         t2 = time.perf_counter()
         res = {"encode_s": t1 - t0, "prefill_s": t2 - t1}
-        if options is not None:
-            res["scores"] = self.score(logits, cache, options)
-        if generate:
-            res["output"] = self.greedy(logits, cache)
+        try:
+            if options is not None:
+                res["scores"] = self.score(logits, cache, options)
+            if generate:
+                res["output"] = self.greedy(logits, cache)
+        finally:
+            self.restore(cache, keep)
         res["answer_s"] = time.perf_counter() - t0
         return res
