@@ -33,7 +33,9 @@ def main():
     p.add_argument("--questions", nargs="+", required=True)
     p.add_argument("--frames", type=int, default=16)
     p.add_argument("--threshold", type=float, default=0.05)
+    p.add_argument("--pickup", default="table", choices=["table", "hold"], help="which probes the --probes files hold")
     args = p.parse_args()
+    D.VARIANT.update(pickup=args.pickup)
 
     raw = L.load(args.csv)
     L.combine(raw, "ss2", "segments_stable/8.0 k=4 360p", "segments_stable/8.1 k=4 360p")
