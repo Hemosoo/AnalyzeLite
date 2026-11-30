@@ -28,3 +28,15 @@ Location is zeroed before anything is committed:
 ```
 uv run strip_location.py ~/Downloads/F0*.MOV --out fridge
 ```
+
+## The test (written down before any model run on these clips)
+
+**Final method vs. baseline, on all fridge questions:**
+
+- Baseline: 8 uniform frames in one prompt, free-text answer (`uniform k=8 360p`, `generate`).
+- Final method: the adaptive algorithm of `experiments/2026-11-25-adaptive.md` (8 scene-aware frames, routing,
+  second look when the top two answers are within **0.05**, the value the dev clips chose; not re-tuned here),
+  with order questions answered by the per-frame checks of `experiments/2026-11-25-decompose.md` (16 frames,
+  probes unchanged, including their "on the table" wording).
+
+Everything else (each idea on its own, the speed option, re-tuned thresholds, other wordings) is exploratory.
