@@ -1,0 +1,20 @@
+97 questions, 8 clips
+
+Building up:
+baseline: 8 uniform frames in one prompt       55.7% [53%, 60%]  temporal  37%  other  68%  frames 8.0  2nd look   0%  scanned   0%  vs baseline +0/-0 p=1.00
++1 which frames: 8 scene-aware frames          63.9% [57%, 72%]  temporal  50%  other  73%  frames 8.0  2nd look   0%  scanned 100%  vs baseline +12/-4 p=0.08
++2 where to look: question routing             70.1% [63%, 78%]  temporal  66%  other  73%  frames 8.0  2nd look   0%  scanned 100%  vs baseline +17/-3 p=0.00
++3 how many: look 1, look 2 only if unsure     68.0% [56%, 78%]  temporal  68%  other  68%  frames 4.8  2nd look  21%  scanned 100%  vs baseline +16/-4 p=0.01
+   (threshold per held-out clip: median 0.17, range 0.17-0.19)
+
+The final algorithm (1+2+3) with one idea taken out:
+final algorithm                                68.0% [56%, 78%]  temporal  68%  other  68%  frames 4.8  2nd look  21%  scanned 100%  vs baseline +16/-4 p=0.01
+  -1: uniform frames instead of scene-aware    57.7% [50%, 66%]  temporal  42%  other  68%  frames 5.5  2nd look  38%  scanned   0%  vs baseline +6/-4 p=0.75
+  -2: no routing (best-scoring answer)         59.8% [54%, 66%]  temporal  47%  other  68%  frames 4.8  2nd look  21%  scanned 100%  vs baseline +9/-5 p=0.42
+  -3: all 8 frames in one prompt               70.1% [63%, 78%]  temporal  66%  other  73%  frames 8.0  2nd look   0%  scanned 100%  vs baseline +17/-3 p=0.00
+  -3: always both looks                        64.9% [56%, 74%]  temporal  61%  other  68%  frames 8.0  2nd look   0%  scanned 100%  vs baseline +12/-3 p=0.04
+  -3: first look only (4 frames)               62.9% [51%, 74%]  temporal  63%  other  63%  frames 4.0  2nd look   0%  scanned 100%  vs baseline +15/-8 p=0.21
+
+Speed option (4: when to go adaptive): first look from uniform frames, no scan; scan only when unsure
+  4 uniform, then 4 scene-aware if unsure      57.7% [49%, 68%]  temporal  37%  other  71%  frames 4.7  2nd look  18%  scanned  18%  vs baseline +11/-9 p=0.82
+   (threshold per held-out clip: median 0.35, range 0.04-0.35)

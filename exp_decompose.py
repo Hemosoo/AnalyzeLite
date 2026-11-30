@@ -74,7 +74,7 @@ def parse(q):
     return None
 
 
-VARIANT = {"pickup": "table"}
+VARIANT = {"pickup": "table", "place": "table"}
 
 
 def probes_for(kind, d):
@@ -84,7 +84,7 @@ def probes_for(kind, d):
         objs = sorted(set(d["objs"].values()))
         if VARIANT["pickup"] == "table":  # picked up = gone from the table
             be = lambda o: "Are" if o.endswith("s") and not o.endswith("ss") else "Is"
-            return [(f"table:{o}", f"{be(o)} the {o} on the table? Answer yes or no.", yn) for o in objs]
+            return [(f"table:{o}", f"{be(o)} the {o} on the {VARIANT['place']}? Answer yes or no.", yn) for o in objs]
         return [(f"hold:{o}", f"Is a hand holding the {o}? Answer yes or no.", yn) for o in objs]
     if kind == "gesture":
         gs = set(d["gestures"].values()) | ({"peace sign"} if d["which"] == "after_peace" else set())
@@ -181,8 +181,9 @@ def main():
     p.add_argument("--score", action="store_true", help="only run the programs on saved probes")
     p.add_argument("--questions", default="questions.csv")
     p.add_argument("--pickup", default="table", choices=["hold", "table"], help="holding probe (first try) or on-the-table probe")
+    p.add_argument("--place", default="table", help='where objects stand, for the on-the-table probe ("shelf" for the fridge clips)')
     args = p.parse_args()
-    VARIANT.update(pickup=args.pickup)
+    VARIANT.update(pickup=args.pickup, place=args.place)
     qs = list(csv.DictReader(open(args.questions)))
     progs = [(q, parse(q)) for q in qs]
     progs = [(q, pr) for q, pr in progs if pr]
