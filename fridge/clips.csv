@@ -1,0 +1,9 @@
+clip,kind,events,still,absent
+F01.MOV,pick,yogurt|ketchup,mustard,banana
+F02.MOV,pick,ketchup|yogurt,mustard,banana
+F03.MOV,pick,mustard,pickles|lemon,banana
+F04.MOV,pick,lemon|pickles|ketchup,yogurt,banana
+F05.MOV,state,yogurt|open|closed|Is the yogurt open?|close,,banana
+F06.MOV,state,pickle jar|closed|open|Is the pickle jar closed?|open,,banana
+F07.MOV,pick,pickles|lemon,mustard,banana
+F08.MOV,pick,lemon|pickles,mustard,banana

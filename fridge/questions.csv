@@ -1,0 +1,98 @@
+clip,type,question,choices,answer
+F01.MOV,presence,Is there a yogurt in the video? Answer yes or no.,yes|no,yes
+F01.MOV,presence,Is there ketchup in the video? Answer yes or no.,yes|no,yes
+F01.MOV,presence,Is there mustard in the video? Answer yes or no.,yes|no,yes
+F01.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F01.MOV,action,Did I pick up the yogurt? Answer yes or no.,yes|no,yes
+F01.MOV,action,Did I pick up the ketchup? Answer yes or no.,yes|no,yes
+F01.MOV,action,Did I pick up the mustard? Answer yes or no.,yes|no,no
+F01.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+F01.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+F01.MOV,order_letter,Which object did I pick up first? A) yogurt B) ketchup. Answer with the letter.,a|b,a
+F01.MOV,order_letter,Which object did I pick up first? A) ketchup B) yogurt. Answer with the letter.,a|b,b
+F01.MOV,order_named,"Which object did I pick up first, the yogurt or the ketchup?",yogurt|ketchup,yogurt
+F01.MOV,order_named,"Which object did I pick up first, the ketchup or the yogurt?",ketchup|yogurt,yogurt
+F01.MOV,order_open,What object did I pick up first? Answer in a few words.,yogurt|ketchup,yogurt
+F01.MOV,order_open,What object did I pick up last? Answer in a few words.,yogurt|ketchup,ketchup
+F02.MOV,presence,Is there ketchup in the video? Answer yes or no.,yes|no,yes
+F02.MOV,presence,Is there a yogurt in the video? Answer yes or no.,yes|no,yes
+F02.MOV,presence,Is there mustard in the video? Answer yes or no.,yes|no,yes
+F02.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F02.MOV,action,Did I pick up the ketchup? Answer yes or no.,yes|no,yes
+F02.MOV,action,Did I pick up the yogurt? Answer yes or no.,yes|no,yes
+F02.MOV,action,Did I pick up the mustard? Answer yes or no.,yes|no,no
+F02.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+F02.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+F02.MOV,order_letter,Which object did I pick up first? A) ketchup B) yogurt. Answer with the letter.,a|b,a
+F02.MOV,order_letter,Which object did I pick up first? A) yogurt B) ketchup. Answer with the letter.,a|b,b
+F02.MOV,order_named,"Which object did I pick up first, the ketchup or the yogurt?",ketchup|yogurt,ketchup
+F02.MOV,order_named,"Which object did I pick up first, the yogurt or the ketchup?",yogurt|ketchup,ketchup
+F02.MOV,order_open,What object did I pick up first? Answer in a few words.,ketchup|yogurt,ketchup
+F02.MOV,order_open,What object did I pick up last? Answer in a few words.,ketchup|yogurt,yogurt
+F03.MOV,presence,Is there mustard in the video? Answer yes or no.,yes|no,yes
+F03.MOV,presence,Are there pickles in the video? Answer yes or no.,yes|no,yes
+F03.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F03.MOV,action,Did I pick up the mustard? Answer yes or no.,yes|no,yes
+F03.MOV,action,Did I pick up the pickles? Answer yes or no.,yes|no,no
+F03.MOV,action,Did I pick up the lemon? Answer yes or no.,yes|no,no
+F03.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+F03.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,1
+F04.MOV,presence,Is there a lemon in the video? Answer yes or no.,yes|no,yes
+F04.MOV,presence,Are there pickles in the video? Answer yes or no.,yes|no,yes
+F04.MOV,presence,Is there ketchup in the video? Answer yes or no.,yes|no,yes
+F04.MOV,presence,Is there a yogurt in the video? Answer yes or no.,yes|no,yes
+F04.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F04.MOV,action,Did I pick up the lemon? Answer yes or no.,yes|no,yes
+F04.MOV,action,Did I pick up the pickles? Answer yes or no.,yes|no,yes
+F04.MOV,action,Did I pick up the ketchup? Answer yes or no.,yes|no,yes
+F04.MOV,action,Did I pick up the yogurt? Answer yes or no.,yes|no,no
+F04.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+F04.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,3
+F04.MOV,order_letter,Which object did I pick up first? A) lemon B) pickles. Answer with the letter.,a|b,a
+F04.MOV,order_letter,Which object did I pick up first? A) pickles B) lemon. Answer with the letter.,a|b,b
+F04.MOV,order_named,"Which object did I pick up first, the lemon or the pickles?",lemon|pickles,lemon
+F04.MOV,order_named,"Which object did I pick up first, the pickles or the lemon?",pickles|lemon,lemon
+F04.MOV,order_open,What object did I pick up first? Answer in a few words.,lemon|pickles,lemon
+F04.MOV,order_open,What object did I pick up last? Answer in a few words.,lemon|pickles,ketchup
+F05.MOV,presence,Is there a yogurt in the video? Answer yes or no.,yes|no,yes
+F05.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F05.MOV,start_end,Is the yogurt open at the start of the video? Answer yes or no.,yes|no,yes
+F05.MOV,start_end,Is the yogurt open at the end of the video? Answer yes or no.,yes|no,no
+F05.MOV,order_letter,What happens to the yogurt? It goes from A) open to closed B) closed to open. Answer with the letter.,a|b,a
+F05.MOV,order_letter,What happens to the yogurt? It goes from A) closed to open B) open to closed. Answer with the letter.,a|b,b
+F06.MOV,presence,Is there a pickle jar in the video? Answer yes or no.,yes|no,yes
+F06.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F06.MOV,start_end,Is the pickle jar closed at the start of the video? Answer yes or no.,yes|no,yes
+F06.MOV,start_end,Is the pickle jar closed at the end of the video? Answer yes or no.,yes|no,no
+F06.MOV,order_letter,What happens to the pickle jar? It goes from A) closed to open B) open to closed. Answer with the letter.,a|b,a
+F06.MOV,order_letter,What happens to the pickle jar? It goes from A) open to closed B) closed to open. Answer with the letter.,a|b,b
+F07.MOV,presence,Are there pickles in the video? Answer yes or no.,yes|no,yes
+F07.MOV,presence,Is there a lemon in the video? Answer yes or no.,yes|no,yes
+F07.MOV,presence,Is there mustard in the video? Answer yes or no.,yes|no,yes
+F07.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F07.MOV,action,Did I pick up the pickles? Answer yes or no.,yes|no,yes
+F07.MOV,action,Did I pick up the lemon? Answer yes or no.,yes|no,yes
+F07.MOV,action,Did I pick up the mustard? Answer yes or no.,yes|no,no
+F07.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+F07.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+F07.MOV,order_letter,Which object did I pick up first? A) pickles B) lemon. Answer with the letter.,a|b,a
+F07.MOV,order_letter,Which object did I pick up first? A) lemon B) pickles. Answer with the letter.,a|b,b
+F07.MOV,order_named,"Which object did I pick up first, the pickles or the lemon?",pickles|lemon,pickles
+F07.MOV,order_named,"Which object did I pick up first, the lemon or the pickles?",lemon|pickles,pickles
+F07.MOV,order_open,What object did I pick up first? Answer in a few words.,pickles|lemon,pickles
+F07.MOV,order_open,What object did I pick up last? Answer in a few words.,pickles|lemon,lemon
+F08.MOV,presence,Is there a lemon in the video? Answer yes or no.,yes|no,yes
+F08.MOV,presence,Are there pickles in the video? Answer yes or no.,yes|no,yes
+F08.MOV,presence,Is there mustard in the video? Answer yes or no.,yes|no,yes
+F08.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F08.MOV,action,Did I pick up the lemon? Answer yes or no.,yes|no,yes
+F08.MOV,action,Did I pick up the pickles? Answer yes or no.,yes|no,yes
+F08.MOV,action,Did I pick up the mustard? Answer yes or no.,yes|no,no
+F08.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+F08.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+F08.MOV,order_letter,Which object did I pick up first? A) lemon B) pickles. Answer with the letter.,a|b,a
+F08.MOV,order_letter,Which object did I pick up first? A) pickles B) lemon. Answer with the letter.,a|b,b
+F08.MOV,order_named,"Which object did I pick up first, the lemon or the pickles?",lemon|pickles,lemon
+F08.MOV,order_named,"Which object did I pick up first, the pickles or the lemon?",pickles|lemon,lemon
+F08.MOV,order_open,What object did I pick up first? Answer in a few words.,lemon|pickles,lemon
+F08.MOV,order_open,What object did I pick up last? Answer in a few words.,lemon|pickles,pickles

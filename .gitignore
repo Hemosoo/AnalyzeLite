@@ -7,3 +7,4 @@ __pycache__/
 !clips/*.MOV
 runs/
 runs*/
+!fridge/*.MOV
