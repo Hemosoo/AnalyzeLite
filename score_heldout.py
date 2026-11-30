@@ -2,7 +2,7 @@
 fixed at the dev clips' value.
 
     uv run score_heldout.py runs/fridge-k8.csv runs/fridge-k4.csv --probes runs/fridge-decompose.json \
-        --questions runs/fridge-q.csv
+        --questions fridge/questions.csv
 
 Baseline: 8 uniform frames in one prompt, free text. Final method: the adaptive algorithm (8 scene-aware
 frames, routing, second look when look 1's top two answers are within --threshold), with every question that
@@ -29,8 +29,8 @@ def fixed_gate(cfgs, cheap, rich, readout, t):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("csv", nargs="+")
-    p.add_argument("--probes", required=True)
-    p.add_argument("--questions", required=True)
+    p.add_argument("--probes", nargs="+", required=True, help="exp_decompose.py outputs (merged)")
+    p.add_argument("--questions", nargs="+", required=True)
     p.add_argument("--frames", type=int, default=16)
     p.add_argument("--threshold", type=float, default=0.05)
     args = p.parse_args()
@@ -41,9 +41,11 @@ def main():
     base = {k: r["pred_generate"] == r["answer"] for k, r in cfgs["uniform k=8 360p"].items()}
     adapt = fixed_gate(cfgs, "segments_stable/8.0 k=4 360p", "ss2", "pipeline_nc", args.threshold)
 
-    store = json.load(open(args.probes))
+    store = {}
+    for f in args.probes:
+        store.update(json.load(open(f)))
     dec = {}
-    for q in csv.DictReader(open(args.questions)):
+    for q in (q for f in args.questions for q in csv.DictReader(open(f))):
         pr = D.parse(q)
         if pr and q["clip"] in store:
             P = store[q["clip"]]
