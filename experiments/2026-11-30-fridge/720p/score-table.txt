@@ -1,0 +1,50 @@
+97 questions, 8 clips; second-look threshold 0.05 (second look on 4%); 34 questions answered by per-frame checks
+
+baseline: 8 uniform frames, free text    54.6% (53/97)  time  37% (14/38)  other  66% (39/59)  vs baseline +0/-0 p=1.000
+adaptive algorithm                       61.9% (60/97)  time  63% (24/38)  other  61% (36/59)  vs baseline +16/-9 p=0.230
+FINAL: adaptive + per-frame checks       59.8% (58/97)  time  58% (22/38)  other  61% (36/59)  vs baseline +17/-12 p=0.458
+
+By question type (baseline / adaptive / final):
+  action        18 / 16 / 16  of 25
+  count          1 /  1 /  1  of 6
+  order_letter   6 / 10 /  8  of 14
+  order_named    5 /  7 /  6  of 10
+  order_open     1 /  5 /  6  of 10
+  presence      20 / 19 / 19  of 28
+  start_end      2 /  2 /  2  of 4
+
+Per-frame-check questions (clip, question, right?):
+  ✓ F01.MOV  What object did I pick up first? Answer in a few words.
+  ✓ F01.MOV  What object did I pick up last? Answer in a few words.
+  ✓ F01.MOV  Which object did I pick up first, the ketchup or the yogurt?
+  ✓ F01.MOV  Which object did I pick up first, the yogurt or the ketchup?
+  ✓ F01.MOV  Which object did I pick up first? A) ketchup B) yogurt. Answer with the letter.
+  ✓ F01.MOV  Which object did I pick up first? A) yogurt B) ketchup. Answer with the letter.
+  ✗ F02.MOV  What object did I pick up first? Answer in a few words.
+  ✓ F02.MOV  What object did I pick up last? Answer in a few words.
+  ✗ F02.MOV  Which object did I pick up first, the ketchup or the yogurt?
+  ✗ F02.MOV  Which object did I pick up first, the yogurt or the ketchup?
+  ✗ F02.MOV  Which object did I pick up first? A) ketchup B) yogurt. Answer with the letter.
+  ✗ F02.MOV  Which object did I pick up first? A) yogurt B) ketchup. Answer with the letter.
+  ✓ F04.MOV  What object did I pick up first? Answer in a few words.
+  ✗ F04.MOV  What object did I pick up last? Answer in a few words.
+  ✓ F04.MOV  Which object did I pick up first, the lemon or the pickles?
+  ✓ F04.MOV  Which object did I pick up first, the pickles or the lemon?
+  ✓ F04.MOV  Which object did I pick up first? A) lemon B) pickles. Answer with the letter.
+  ✓ F04.MOV  Which object did I pick up first? A) pickles B) lemon. Answer with the letter.
+  ✗ F05.MOV  What happens to the yogurt? It goes from A) closed to open B) open to closed. Answer with the letter.
+  ✗ F05.MOV  What happens to the yogurt? It goes from A) open to closed B) closed to open. Answer with the letter.
+  ✓ F06.MOV  What happens to the pickle jar? It goes from A) closed to open B) open to closed. Answer with the letter.
+  ✓ F06.MOV  What happens to the pickle jar? It goes from A) open to closed B) closed to open. Answer with the letter.
+  ✗ F07.MOV  What object did I pick up first? Answer in a few words.
+  ✓ F07.MOV  What object did I pick up last? Answer in a few words.
+  ✗ F07.MOV  Which object did I pick up first, the lemon or the pickles?
+  ✗ F07.MOV  Which object did I pick up first, the pickles or the lemon?
+  ✗ F07.MOV  Which object did I pick up first? A) lemon B) pickles. Answer with the letter.
+  ✗ F07.MOV  Which object did I pick up first? A) pickles B) lemon. Answer with the letter.
+  ✓ F08.MOV  What object did I pick up first? Answer in a few words.
+  ✗ F08.MOV  What object did I pick up last? Answer in a few words.
+  ✓ F08.MOV  Which object did I pick up first, the lemon or the pickles?
+  ✓ F08.MOV  Which object did I pick up first, the pickles or the lemon?
+  ✓ F08.MOV  Which object did I pick up first? A) lemon B) pickles. Answer with the letter.
+  ✓ F08.MOV  Which object did I pick up first? A) pickles B) lemon. Answer with the letter.

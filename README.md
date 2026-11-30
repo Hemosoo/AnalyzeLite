@@ -2,7 +2,7 @@
 
 On-device video question answering with SmolVLM2-500M: how many frames does a compact VLM need to keep its accuracy, and does choosing *which* frames help?
 
-Final results: `experiments/2026-11-23-final.md` (how many frames), `experiments/2026-11-25-adaptive.md` (the adaptive algorithm) `experiments/2026-11-25-decompose.md` (time questions by decomposition, 85%) and `experiments/2026-11-25-general.md` (the general per-frame method on other people's videos: TVBench 41% → 55%). iPhone app: `ios/` (see `ios/README.md`).
+Final results: `experiments/2026-11-23-final.md` (how many frames), `experiments/2026-11-25-adaptive.md` (the adaptive algorithm) `experiments/2026-11-25-decompose.md` (time questions by decomposition, 85%) and `experiments/2026-11-25-general.md` (the general per-frame method on other people's videos: TVBench 41% → 55%). Held-out test on new footage: `experiments/2026-11-30-fridge.md` (8 fridge clips in `fridge/`: the adaptive algorithm carries over, the per-frame checks don't). iPhone app: `ios/` (see `ios/README.md`).
 
 ## Setup
 
