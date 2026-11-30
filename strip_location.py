@@ -3,8 +3,9 @@
     uv run strip_location.py ~/Downloads/F0*.MOV --out fridge
 
 iPhone .MOV files store where they were filmed as an ISO 6709 string ("+39.9522-075.1932+012.345/") in the
-movie header. This writes a copy with every digit of that string set to 0 (same length, so nothing else in the
-file moves; the video is untouched), then checks the copy for any coordinates left anywhere in the file.
+movie header, and sometimes again in a stale copy of the header inside the media data. This writes a copy with
+every digit of those strings set to 0 (same length, so nothing else in the file moves; the video is untouched),
+then checks the copy for any coordinates left anywhere in the file.
 """
 import argparse
 import re
@@ -37,8 +38,16 @@ def strip(src, dst):
     n = 0
     for typ, a, b in atoms(data):
         if typ == b"moov":
-            patched, n = ISO6709.subn(zero, bytes(data[a:b]))
+            patched, k = ISO6709.subn(zero, bytes(data[a:b]))
             data[a:b] = patched
+            n += k
+    # Some iPhone files also keep a stale copy of the header metadata inside mdat (left over when the header was
+    # rewritten). Zero those too, but only where the string is a QuickTime text value (a "data" atom of type 1),
+    # so video samples are never touched.
+    tagged = re.compile(rb"(?<=data\x00\x00\x00\x01\x00\x00\x00\x00)" + ISO6709.pattern)
+    patched, k = tagged.subn(zero, bytes(data))
+    data[:] = patched
+    n += k
     left = [m.group(0) for m in ISO6709.finditer(data) if re.search(rb"[1-9]", m.group(0))]
     Path(dst).write_bytes(data)
     return n, left
