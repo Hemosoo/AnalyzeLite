@@ -47,21 +47,17 @@ struct AskView: View {
     @State private var compare = true
     @State private var adaptive = true
     @State private var adaptiveSelector = FrameSelector.scenes
-    @State private var secondLook = SecondLook.otherHalf
+    @State private var secondLook = SecondLook.single
     @State private var threshold = VideoQA.defaultThreshold
     @State private var adaptiveAnswer: AdaptiveAnswer?
     @State private var adaptiveThumbs = [CGImage]()
-    @State private var question = "Which object did I pick up first? A) wallet B) can. Answer with the letter."
+    @State private var question = "Which object did I pick up first, the yogurt or the ketchup?"
+    @State private var objectA = "yogurt"
+    @State private var objectB = "ketchup"
     @State private var answers = [Answered]()
     @State private var busy = false
     @State private var error: String?
 
-    private let suggestions = [
-        "What is the person doing? Answer in one sentence.",
-        "Did I pick up the can? Answer yes or no.",
-        "What object did I pick up first? Answer with one word.",
-        "Is the cap on the bottle at the end of the video? Answer yes or no.",
-    ]
 
     var body: some View {
         NavigationStack {
@@ -87,13 +83,15 @@ struct AskView: View {
                 Section {
                     Toggle("Adaptive algorithm", isOn: $adaptive)
                     if adaptive {
-                        Picker("First look", selection: $adaptiveSelector) {
-                            ForEach([FrameSelector.uniform, .scenes]) { Text("4 of 8 \($0.label.lowercased())").tag($0) }
+                        Picker("8 frames", selection: $adaptiveSelector) {
+                            ForEach([FrameSelector.uniform, .scenes]) { Text($0.label).tag($0) }
                         }
                         Picker("Second look", selection: $secondLook) {
                             ForEach(SecondLook.allCases) { Text($0.label).tag($0) }
                         }
-                        Stepper(String(format: "Second look below a %.2f gap", threshold), value: $threshold, in: 0 ... 3, step: 0.05)
+                        if secondLook != .single {
+                            Stepper(String(format: "Second look below a %.2f gap", threshold), value: $threshold, in: 0 ... 3, step: 0.05)
+                        }
                     } else {
                         Picker("Frames", selection: $selector) {
                             ForEach(FrameSelector.allCases) { Text($0.label).tag($0) }
@@ -105,19 +103,29 @@ struct AskView: View {
                     }
                 } header: { Text("Frame selection") } footer: {
                     if adaptive {
-                        Text("Looks at 4 frames first; start/end questions use that end's frame, time-order questions compare the clip forward and reversed. Only if the top two answers are close does it take a second look at the other 4 and vote.")
+                        Text(secondLook == .single
+                            ? "Start/end questions use that end's frame; time-order questions compare the clip forward and reversed. The best setting on the fridge clips."
+                            : "Looks at 4 frames first; start/end questions use that end's frame, time-order questions compare the clip forward and reversed. Only if the top two answers are close does it take a second look and vote.")
                     }
                 }
 
                 Section {
-                    TextField("Question", text: $question, axis: .vertical).lineLimit(2 ... 4)
+                    HStack {
+                        Picker("Object", selection: $objectA) {
+                            ForEach(FridgeQuestions.objects, id: \.self) { Text($0).tag($0) }
+                        }
+                        Picker("and", selection: $objectB) {
+                            ForEach(FridgeQuestions.objects, id: \.self) { Text($0).tag($0) }
+                        }
+                    }.pickerStyle(.menu)
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack {
-                            ForEach(suggestions, id: \.self) { s in
-                                Button(s) { question = s }.buttonStyle(.bordered).font(.caption)
+                            ForEach(FridgeQuestions.templates(objectA, objectB), id: \.question) { t in
+                                Button(t.label) { question = t.question }.buttonStyle(.bordered).font(.caption)
                             }
                         }
                     }
+                    TextField("Question", text: $question, axis: .vertical).lineLimit(2 ... 4)
                     Button {
                         Task { await ask() }
                     } label: {
@@ -128,7 +136,9 @@ struct AskView: View {
                     }
                     .disabled(busy || clip == nil || !qa.isLoaded)
                 } header: { Text("Question") } footer: {
-                    Text(qa.isLoaded ? "Runs entirely on this phone." : "\(qa.status) \(Int(qa.progress * 100))%")
+                    Text(qa.isLoaded
+                        ? "Pick objects, tap a question, then Ask. Questions worded like these are the ones the method was tested on. Runs entirely on this phone."
+                        : "\(qa.status) \(Int(qa.progress * 100))%")
                 }
 
                 if let error { Section { Text(error).foregroundStyle(.red) } }
@@ -266,7 +276,9 @@ struct AdaptiveCard: View {
         Section {
             Text(a.answer).font(.title3.weight(.semibold))
             Text(a.route.rawValue).font(.caption).foregroundStyle(.secondary)
-            if a.route != .freeText {
+            if a.oneLook {
+                Text("One look at all 8 frames").font(.caption).foregroundStyle(.secondary)
+            } else if a.route != .freeText {
                 Text(
                     a.escalated
                         ? String(format: "Unsure after look 1 (gap %.2f < %.2f): took a second look and voted", a.confidence, a.threshold)
@@ -315,13 +327,13 @@ struct BenchmarkView: View {
     @State private var budgets: Set<Int> = [8]
     @State private var task: Task<Void, Never>?
     @State private var adaptiveSelector = FrameSelector.scenes
-    @State private var benchSecond = SecondLook.otherHalf
+    @State private var benchSecond = SecondLook.single
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    Text("Copy the clips named in questions.csv into Files › On My iPhone › AnalyzeLite. Found \(bench.availableClips().count).")
+                    Text("Copy the fridge clips (F01–F08 from fridge/, T01–T10 from fridge2/) into Files › On My iPhone › AnalyzeLite. Found \(bench.availableClips().count) of 18.")
                         .font(.callout)
                     ForEach(FrameSelector.allCases) { s in
                         Toggle(s.label, isOn: Binding(get: { selectors.contains(s) }, set: { on in
@@ -350,8 +362,8 @@ struct BenchmarkView: View {
                     }
                 } header: { Text("Run questions.csv on this phone") }
                 Section {
-                    Picker("First look", selection: $adaptiveSelector) {
-                        ForEach([FrameSelector.uniform, .scenes]) { Text("4 of 8 \($0.label.lowercased())").tag($0) }
+                    Picker("8 frames", selection: $adaptiveSelector) {
+                        ForEach([FrameSelector.uniform, .scenes]) { Text($0.label).tag($0) }
                     }
                     Picker("Second look", selection: $benchSecond) {
                         ForEach(SecondLook.allCases) { Text($0.label).tag($0) }

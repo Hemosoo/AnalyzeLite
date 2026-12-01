@@ -346,5 +346,10 @@ func impliedOptions(_ question: String) -> [[String]]? {
     if q.contains("yes or no") { return [["Yes"], ["No"]] }
     let letters = question.matches(of: #/([A-D])\) /#).map { String($0.1) }
     if letters.count >= 2 { return letters.map { [$0] } }
+    // "…, the yogurt or the ketchup?" / "…, the pickle jar or the lemon?": the two named things
+    if let m = q.firstMatch(of: #/\bthe ([a-z]+(?: [a-z]+)?) or the ([a-z]+(?: [a-z]+)?)\b/#) {
+        return [surfaceForms(String(m.1)), surfaceForms(String(m.2))]
+    }
+    if q.contains("up or down") || q.contains("down or up") { return [["up"], ["down"]] }
     return nil
 }

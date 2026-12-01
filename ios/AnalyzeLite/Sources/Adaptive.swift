@@ -10,6 +10,9 @@
 //                        4 frames per prompt than from 8 in one prompt.
 // Speed option (idea 4, when to go adaptive): first: .uniform, second: .scenes. Look 1 then needs no scan
 // (header only) and only an unsure question scans the clip; 5 points less accurate in Python.
+// Fridge clips (experiments/2026-11-30-fridge.md, 2026-12-01-fridge2.md): idea 3 did not carry over to new
+// footage, while 8 scene-aware frames in one look with routing (ideas 1 + 2) did best pooled over both
+// kitchens. That is the app's default now: second: .single.
 // Frames are decoded at 360p (readFrames' default), which scored the same as full resolution.
 
 import Foundation
@@ -29,11 +32,13 @@ enum Route: String, Sendable {
 
 /// What the second look shows.
 enum SecondLook: String, CaseIterable, Identifiable, Sendable {
-    case otherHalf  // the other 4 of look 1's 8-frame selection (positions 1,3,5,7): the default
+    case single  // no second look: one look at all 8 frames (ideas 1 + 2 only; best on the fridge clips)
+    case otherHalf  // the other 4 of look 1's 8-frame selection (positions 1,3,5,7)
     case scenes  // scan the clip and take its 4 scene-aware frames (the speed option, after a uniform look 1)
     var id: String { rawValue }
     var label: String {
         switch self {
+        case .single: "None: all 8 frames in one look"
         case .otherHalf: "The other 4 of the 8"
         case .scenes: "4 scene-aware frames (scan)"
         }
@@ -54,6 +59,7 @@ struct AdaptiveAnswer: Sendable {
     let looks: [Look]
     let scores: [Double]
     var best = 0  // index of the chosen option
+    var oneLook = false  // SecondLook.single: a single look at all 8 frames
     var escalated: Bool { looks.count > 1 }
     var frames: SelectedFrames { looks[0].forward.frames }
     var usedIndices: [Int] { Array(Set(looks.flatMap { $0.forward.usedIndices })).sorted() }
@@ -87,15 +93,16 @@ extension VideoQA {
     /// the surface forms of questions.csv's choices, as run_eval.py does. `first` is the selector of look 1's
     /// 8 frames (uniform: no scan; scenes: always scan).
     func askAdaptive(
-        url: URL, question: String, first: FrameSelector = .scenes, second: SecondLook = .otherHalf,
+        url: URL, question: String, first: FrameSelector = .scenes, second: SecondLook = .single,
         threshold: Double = VideoQA.defaultThreshold, options: [[String]]? = nil
     ) async throws -> AdaptiveAnswer {
+        let firstSlots: [Int]? = second == .single ? nil : Self.lookSlots[0]  // nil: all 8
         guard let options = options ?? impliedOptions(question) else {
             // No closed answer set to score: one look, greedy free text.
-            let r = try await ask(url: url, question: question, selector: first, k: 8, slots: Self.lookSlots[0])
+            let r = try await ask(url: url, question: question, selector: first, k: 8, slots: firstSlots)
             return AdaptiveAnswer(
                 answer: r.answer, route: .freeText, confidence: .nan, threshold: threshold,
-                looks: [Look(forward: r, reversed: nil, scores: [])], scores: [])
+                looks: [Look(forward: r, reversed: nil, scores: [])], scores: [], oneLook: second == .single)
         }
         let route: Route =
             startEndGrounding(question) != nil ? .startEnd : isTimeDirectional(question) ? .timeDirection : .plain
@@ -116,13 +123,15 @@ extension VideoQA {
             return Look(forward: f, reversed: back, scores: s)
         }
 
-        let look1 = try await look(first, k: 8, slots: Self.lookSlots[0])
+        let look1 = try await look(first, k: 8, slots: firstSlots)
         var looks = [look1]
         let confidence = topGap(look1.scores)
         var scores = look1.scores
-        if confidence < threshold {
+        if second != .single, confidence < threshold {
             var look2: Look? = nil
             switch second {
+            case .single:
+                break
             case .scenes:
                 look2 = try await look(.scenes, k: 4, slots: nil)
             case .otherHalf:
@@ -138,6 +147,6 @@ extension VideoQA {
         let best = scores.indices.max { scores[$0] < scores[$1] } ?? 0
         return AdaptiveAnswer(
             answer: options[best][0], route: route, confidence: confidence, threshold: threshold, looks: looks,
-            scores: scores, best: best)
+            scores: scores, best: best, oneLook: second == .single)
     }
 }

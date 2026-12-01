@@ -1,130 +1,228 @@
 clip,type,question,choices,answer
-IMG_6524.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes
-IMG_6524.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes
-IMG_6524.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
-IMG_6524.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes
-IMG_6524.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,yes
-IMG_6524.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no
-IMG_6524.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
-IMG_6524.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,a
-IMG_6524.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,b
-IMG_6524.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,wallet
-IMG_6524.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,wallet
-IMG_6524.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,wallet
-IMG_6524.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,can
-IMG_6525.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes
-IMG_6525.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes
-IMG_6525.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
-IMG_6525.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes
-IMG_6525.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,no
-IMG_6525.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no
-IMG_6525.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,1
-IMG_6525.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,a
-IMG_6525.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,b
-IMG_6525.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,wallet
-IMG_6525.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,wallet
-IMG_6525.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,wallet
-IMG_6525.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,wallet
-IMG_6526.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes
-IMG_6526.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes
-IMG_6526.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
-IMG_6526.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes
-IMG_6526.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,yes
-IMG_6526.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no
-IMG_6526.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
-IMG_6526.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,b
-IMG_6526.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,a
-IMG_6526.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,can
-IMG_6526.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,can
-IMG_6526.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,can
-IMG_6526.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,wallet
-IMG_6522.MOV,presence,Is there a can in the video? Answer yes or no.,yes|no,yes
-IMG_6522.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,no
-IMG_6522.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
-IMG_6522.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,no
-IMG_6522.MOV,action,Did I pick up the can? Answer yes or no.,yes|no,yes
-IMG_6522.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no
-IMG_6522.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,1
-IMG_6522.MOV,order_letter,Which object did I pick up first? A) wallet B) can. Answer with the letter.,a|b,b
-IMG_6522.MOV,order_letter,Which object did I pick up first? A) can B) wallet. Answer with the letter.,a|b,a
-IMG_6522.MOV,order_named,"Which object did I pick up first, the wallet or the can?",wallet|can,can
-IMG_6522.MOV,order_named,"Which object did I pick up first, the can or the wallet?",can|wallet,can
-IMG_6522.MOV,order_open,What object did I pick up first? Answer with one word.,wallet|can,can
-IMG_6522.MOV,order_open,What object did I pick up last? Answer with one word.,wallet|can,can
-IMG_0744.MOV,action,Does the person give a thumbs up? Answer yes or no.,yes|no,yes
-IMG_0744.MOV,action,Does the person show a peace sign? Answer yes or no.,yes|no,yes
-IMG_0744.MOV,action,Does the person give a thumbs down? Answer yes or no.,yes|no,yes
-IMG_0744.MOV,action,Does the person show an open palm? Answer yes or no.,yes|no,yes
-IMG_0744.MOV,action,Does the person point at the camera? Answer yes or no.,yes|no,no
-IMG_0744.MOV,action,Does the person clap their hands? Answer yes or no.,yes|no,no
-IMG_0744.MOV,count,How many different hand gestures does the person make? Answer with a number.,1|2|3|4|5|6,4
-IMG_0744.MOV,order_letter,Which gesture does the person make first? A) thumbs up B) peace sign C) thumbs down D) open palm. Answer with the letter.,a|b|c|d,a
-IMG_0744.MOV,order_letter,Which gesture does the person make first? A) open palm B) thumbs down C) peace sign D) thumbs up. Answer with the letter.,a|b|c|d,d
-IMG_0744.MOV,order_letter,Which gesture does the person make last? A) thumbs up B) peace sign C) thumbs down D) open palm. Answer with the letter.,a|b|c|d,d
-IMG_0744.MOV,order_letter,Which gesture does the person make last? A) open palm B) thumbs down C) peace sign D) thumbs up. Answer with the letter.,a|b|c|d,a
-IMG_0744.MOV,order_letter,Which gesture comes right after the peace sign? A) thumbs up B) thumbs down C) open palm. Answer with the letter.,a|b|c,b
-IMG_0744.MOV,order_letter,Which gesture comes right after the peace sign? A) open palm B) thumbs up C) thumbs down. Answer with the letter.,a|b|c,c
-IMG_0744.MOV,order_open,What is the first hand gesture the person makes? Answer in two words.,up|peace|down|palm,up
-IMG_0744.MOV,order_open,What is the last hand gesture the person makes? Answer in two words.,up|peace|down|palm,palm
-IMG_0746.MOV,action,Does the person hold up four fingers? Answer yes or no.,yes|no,yes
-IMG_0746.MOV,action,Does the person raise a hand? Answer yes or no.,yes|no,yes
-IMG_0746.MOV,action,Does the person give a thumbs up? Answer yes or no.,yes|no,no
-IMG_0746.MOV,action,Does the person hold up two fingers? Answer yes or no.,yes|no,no
-IMG_0746.MOV,count,How many fingers does the person hold up? Answer with a number.,0|1|2|3|4|5|6,4
-IMG_0746.MOV,start_end,Is the person's hand raised at the end of the video? Answer yes or no.,yes|no,no
-IMG_0747.MOV,action,Does the person give a thumbs up? Answer yes or no.,yes|no,yes
-IMG_0747.MOV,action,Does the person give a thumbs down? Answer yes or no.,yes|no,yes
-IMG_0747.MOV,action,Does the person show a peace sign? Answer yes or no.,yes|no,no
-IMG_0747.MOV,count,How many different hand gestures does the person make? Answer with a number.,0|1|2|3|4|5|6,2
-IMG_0747.MOV,order_letter,Which gesture does the person make first? A) thumbs up B) thumbs down. Answer with the letter.,a|b,a
-IMG_0747.MOV,order_letter,Which gesture does the person make first? A) thumbs down B) thumbs up. Answer with the letter.,a|b,b
-IMG_0747.MOV,order_named,Does the person give a thumbs up or a thumbs down first? Answer up or down.,up|down,up
-IMG_0747.MOV,order_named,Does the person give a thumbs down or a thumbs up first? Answer down or up.,down|up,up
-IMG_0747.MOV,order_open,What is the first hand gesture the person makes? Answer in two words.,up|down,up
-IMG_0747.MOV,order_open,What is the last hand gesture the person makes? Answer in two words.,up|down,down
-IMG_0748.MOV,presence,Is there a water bottle in the video? Answer yes or no.,yes|no,yes
-IMG_0748.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
-IMG_0748.MOV,action,Did I take the cap off the bottle? Answer yes or no.,yes|no,yes
-IMG_0748.MOV,action,Did I drink from the bottle? Answer yes or no.,yes|no,no
-IMG_0748.MOV,action,Did I pour water out of the bottle? Answer yes or no.,yes|no,no
-IMG_0748.MOV,start_end,Is the cap on the bottle at the start of the video? Answer yes or no.,yes|no,yes
-IMG_0748.MOV,start_end,Is the cap on the bottle at the end of the video? Answer yes or no.,yes|no,no
-IMG_0748.MOV,order_letter,What did I do to the bottle? A) took the cap off B) put the cap on. Answer with the letter.,a|b,a
-IMG_0748.MOV,order_letter,What did I do to the bottle? A) put the cap on B) took the cap off. Answer with the letter.,a|b,b
-IMG_0748.MOV,order_named,Did I open the bottle or close the bottle? Answer open or close.,open|close,open
-IMG_0748.MOV,order_named,Did I close the bottle or open the bottle? Answer close or open.,close|open,open
-IMG_0749.MOV,action,Does the hand show five fingers? Answer yes or no.,yes|no,yes
-IMG_0749.MOV,action,Does the hand show three fingers? Answer yes or no.,yes|no,yes
-IMG_0749.MOV,action,Does the hand show one finger? Answer yes or no.,yes|no,no
-IMG_0749.MOV,action,Does the hand make a fist? Answer yes or no.,yes|no,no
-IMG_0749.MOV,start_end,How many fingers are held up at the start of the video? Answer with a number.,0|1|2|3|4|5|6,5
-IMG_0749.MOV,start_end,How many fingers are held up at the end of the video? Answer with a number.,0|1|2|3|4|5|6,3
-IMG_0749.MOV,order_letter,How does the number of raised fingers change? A) it goes down B) it goes up. Answer with the letter.,a|b,a
-IMG_0749.MOV,order_letter,How does the number of raised fingers change? A) it goes up B) it goes down. Answer with the letter.,a|b,b
-IMG_0749.MOV,order_named,Is the hand counting up or counting down? Answer up or down.,up|down,down
-IMG_0749.MOV,order_named,Is the hand counting down or counting up? Answer down or up.,down|up,down
-IMG_0751.MOV,presence,Is there a credit card in the video? Answer yes or no.,yes|no,yes
-IMG_0751.MOV,presence,Is there a gold card in the video? Answer yes or no.,yes|no,yes
-IMG_0751.MOV,presence,Is there a green card in the video? Answer yes or no.,yes|no,no
-IMG_0751.MOV,action,Is a card added to the table? Answer yes or no.,yes|no,yes
-IMG_0751.MOV,action,Is a card removed from the table? Answer yes or no.,yes|no,no
-IMG_0751.MOV,count,How many cards are added to the table? Answer with a number.,0|1|2|3|4|5|6,2
-IMG_0751.MOV,start_end,How many cards are on the table at the start of the video? Answer with a number.,0|1|2|3|4|5|6,2
-IMG_0751.MOV,start_end,How many cards are on the table at the end of the video? Answer with a number.,0|1|2|3|4|5|6,4
-IMG_0751.MOV,order_letter,What happens to the cards on the table? A) cards are added B) cards are removed. Answer with the letter.,a|b,a
-IMG_0751.MOV,order_letter,What happens to the cards on the table? A) cards are removed B) cards are added. Answer with the letter.,a|b,b
-IMG_0751.MOV,order_named,Does the number of cards on the table go up or down? Answer up or down.,up|down,up
-IMG_0751.MOV,order_named,Does the number of cards on the table go down or up? Answer down or up.,down|up,up
-IMG_0752.MOV,presence,Is there a water bottle in the video? Answer yes or no.,yes|no,yes
-IMG_0752.MOV,presence,Is there a wallet in the video? Answer yes or no.,yes|no,yes
-IMG_0752.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
-IMG_0752.MOV,action,Did I pick up the water bottle? Answer yes or no.,yes|no,yes
-IMG_0752.MOV,action,Did I pick up the wallet? Answer yes or no.,yes|no,yes
-IMG_0752.MOV,action,Did I pick up the keyboard? Answer yes or no.,yes|no,no
-IMG_0752.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
-IMG_0752.MOV,order_letter,Which object did I pick up first? A) wallet B) water bottle. Answer with the letter.,a|b,b
-IMG_0752.MOV,order_letter,Which object did I pick up first? A) water bottle B) wallet. Answer with the letter.,a|b,a
-IMG_0752.MOV,order_named,"Which object did I pick up first, the wallet or the water bottle?",wallet|bottle,bottle
-IMG_0752.MOV,order_named,"Which object did I pick up first, the water bottle or the wallet?",bottle|wallet,bottle
-IMG_0752.MOV,order_open,What object did I pick up first? Answer in a few words.,wallet|bottle,bottle
-IMG_0752.MOV,order_open,What object did I pick up last? Answer in a few words.,wallet|bottle,wallet
+F01.MOV,presence,Is there a yogurt in the video? Answer yes or no.,yes|no,yes
+F01.MOV,presence,Is there ketchup in the video? Answer yes or no.,yes|no,yes
+F01.MOV,presence,Is there mustard in the video? Answer yes or no.,yes|no,yes
+F01.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F01.MOV,action,Did I pick up the yogurt? Answer yes or no.,yes|no,yes
+F01.MOV,action,Did I pick up the ketchup? Answer yes or no.,yes|no,yes
+F01.MOV,action,Did I pick up the mustard? Answer yes or no.,yes|no,no
+F01.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+F01.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+F01.MOV,order_letter,Which object did I pick up first? A) yogurt B) ketchup. Answer with the letter.,a|b,a
+F01.MOV,order_letter,Which object did I pick up first? A) ketchup B) yogurt. Answer with the letter.,a|b,b
+F01.MOV,order_named,"Which object did I pick up first, the yogurt or the ketchup?",yogurt|ketchup,yogurt
+F01.MOV,order_named,"Which object did I pick up first, the ketchup or the yogurt?",ketchup|yogurt,yogurt
+F01.MOV,order_open,What object did I pick up first? Answer in a few words.,yogurt|ketchup,yogurt
+F01.MOV,order_open,What object did I pick up last? Answer in a few words.,yogurt|ketchup,ketchup
+F02.MOV,presence,Is there ketchup in the video? Answer yes or no.,yes|no,yes
+F02.MOV,presence,Is there a yogurt in the video? Answer yes or no.,yes|no,yes
+F02.MOV,presence,Is there mustard in the video? Answer yes or no.,yes|no,yes
+F02.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F02.MOV,action,Did I pick up the ketchup? Answer yes or no.,yes|no,yes
+F02.MOV,action,Did I pick up the yogurt? Answer yes or no.,yes|no,yes
+F02.MOV,action,Did I pick up the mustard? Answer yes or no.,yes|no,no
+F02.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+F02.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+F02.MOV,order_letter,Which object did I pick up first? A) ketchup B) yogurt. Answer with the letter.,a|b,a
+F02.MOV,order_letter,Which object did I pick up first? A) yogurt B) ketchup. Answer with the letter.,a|b,b
+F02.MOV,order_named,"Which object did I pick up first, the ketchup or the yogurt?",ketchup|yogurt,ketchup
+F02.MOV,order_named,"Which object did I pick up first, the yogurt or the ketchup?",yogurt|ketchup,ketchup
+F02.MOV,order_open,What object did I pick up first? Answer in a few words.,ketchup|yogurt,ketchup
+F02.MOV,order_open,What object did I pick up last? Answer in a few words.,ketchup|yogurt,yogurt
+F03.MOV,presence,Is there mustard in the video? Answer yes or no.,yes|no,yes
+F03.MOV,presence,Are there pickles in the video? Answer yes or no.,yes|no,yes
+F03.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F03.MOV,action,Did I pick up the mustard? Answer yes or no.,yes|no,yes
+F03.MOV,action,Did I pick up the pickles? Answer yes or no.,yes|no,no
+F03.MOV,action,Did I pick up the lemon? Answer yes or no.,yes|no,no
+F03.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+F03.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,1
+F04.MOV,presence,Is there a lemon in the video? Answer yes or no.,yes|no,yes
+F04.MOV,presence,Are there pickles in the video? Answer yes or no.,yes|no,yes
+F04.MOV,presence,Is there ketchup in the video? Answer yes or no.,yes|no,yes
+F04.MOV,presence,Is there a yogurt in the video? Answer yes or no.,yes|no,yes
+F04.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F04.MOV,action,Did I pick up the lemon? Answer yes or no.,yes|no,yes
+F04.MOV,action,Did I pick up the pickles? Answer yes or no.,yes|no,yes
+F04.MOV,action,Did I pick up the ketchup? Answer yes or no.,yes|no,yes
+F04.MOV,action,Did I pick up the yogurt? Answer yes or no.,yes|no,no
+F04.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+F04.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,3
+F04.MOV,order_letter,Which object did I pick up first? A) lemon B) pickles. Answer with the letter.,a|b,a
+F04.MOV,order_letter,Which object did I pick up first? A) pickles B) lemon. Answer with the letter.,a|b,b
+F04.MOV,order_named,"Which object did I pick up first, the lemon or the pickles?",lemon|pickles,lemon
+F04.MOV,order_named,"Which object did I pick up first, the pickles or the lemon?",pickles|lemon,lemon
+F04.MOV,order_open,What object did I pick up first? Answer in a few words.,lemon|pickles,lemon
+F04.MOV,order_open,What object did I pick up last? Answer in a few words.,lemon|pickles,ketchup
+F05.MOV,presence,Is there a yogurt in the video? Answer yes or no.,yes|no,yes
+F05.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F05.MOV,start_end,Is the yogurt open at the start of the video? Answer yes or no.,yes|no,yes
+F05.MOV,start_end,Is the yogurt open at the end of the video? Answer yes or no.,yes|no,no
+F05.MOV,order_letter,What happens to the yogurt? It goes from A) open to closed B) closed to open. Answer with the letter.,a|b,a
+F05.MOV,order_letter,What happens to the yogurt? It goes from A) closed to open B) open to closed. Answer with the letter.,a|b,b
+F06.MOV,presence,Is there a pickle jar in the video? Answer yes or no.,yes|no,yes
+F06.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F06.MOV,start_end,Is the pickle jar closed at the start of the video? Answer yes or no.,yes|no,yes
+F06.MOV,start_end,Is the pickle jar closed at the end of the video? Answer yes or no.,yes|no,no
+F06.MOV,order_letter,What happens to the pickle jar? It goes from A) closed to open B) open to closed. Answer with the letter.,a|b,a
+F06.MOV,order_letter,What happens to the pickle jar? It goes from A) open to closed B) closed to open. Answer with the letter.,a|b,b
+F07.MOV,presence,Are there pickles in the video? Answer yes or no.,yes|no,yes
+F07.MOV,presence,Is there a lemon in the video? Answer yes or no.,yes|no,yes
+F07.MOV,presence,Is there mustard in the video? Answer yes or no.,yes|no,yes
+F07.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F07.MOV,action,Did I pick up the pickles? Answer yes or no.,yes|no,yes
+F07.MOV,action,Did I pick up the lemon? Answer yes or no.,yes|no,yes
+F07.MOV,action,Did I pick up the mustard? Answer yes or no.,yes|no,no
+F07.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+F07.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+F07.MOV,order_letter,Which object did I pick up first? A) pickles B) lemon. Answer with the letter.,a|b,a
+F07.MOV,order_letter,Which object did I pick up first? A) lemon B) pickles. Answer with the letter.,a|b,b
+F07.MOV,order_named,"Which object did I pick up first, the pickles or the lemon?",pickles|lemon,pickles
+F07.MOV,order_named,"Which object did I pick up first, the lemon or the pickles?",lemon|pickles,pickles
+F07.MOV,order_open,What object did I pick up first? Answer in a few words.,pickles|lemon,pickles
+F07.MOV,order_open,What object did I pick up last? Answer in a few words.,pickles|lemon,lemon
+F08.MOV,presence,Is there a lemon in the video? Answer yes or no.,yes|no,yes
+F08.MOV,presence,Are there pickles in the video? Answer yes or no.,yes|no,yes
+F08.MOV,presence,Is there mustard in the video? Answer yes or no.,yes|no,yes
+F08.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,no
+F08.MOV,action,Did I pick up the lemon? Answer yes or no.,yes|no,yes
+F08.MOV,action,Did I pick up the pickles? Answer yes or no.,yes|no,yes
+F08.MOV,action,Did I pick up the mustard? Answer yes or no.,yes|no,no
+F08.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+F08.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+F08.MOV,order_letter,Which object did I pick up first? A) lemon B) pickles. Answer with the letter.,a|b,a
+F08.MOV,order_letter,Which object did I pick up first? A) pickles B) lemon. Answer with the letter.,a|b,b
+F08.MOV,order_named,"Which object did I pick up first, the lemon or the pickles?",lemon|pickles,lemon
+F08.MOV,order_named,"Which object did I pick up first, the pickles or the lemon?",pickles|lemon,lemon
+F08.MOV,order_open,What object did I pick up first? Answer in a few words.,lemon|pickles,lemon
+F08.MOV,order_open,What object did I pick up last? Answer in a few words.,lemon|pickles,pickles
+T01.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T01.MOV,presence,Is there an orange in the video? Answer yes or no.,yes|no,yes
+T01.MOV,presence,Is there a pear in the video? Answer yes or no.,yes|no,yes
+T01.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T01.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,yes
+T01.MOV,action,Did I pick up the orange? Answer yes or no.,yes|no,yes
+T01.MOV,action,Did I pick up the pear? Answer yes or no.,yes|no,no
+T01.MOV,action,Did I pick up the carrot? Answer yes or no.,yes|no,no
+T01.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+T01.MOV,order_letter,Which object did I pick up first? A) banana B) orange. Answer with the letter.,a|b,a
+T01.MOV,order_letter,Which object did I pick up first? A) orange B) banana. Answer with the letter.,a|b,b
+T01.MOV,order_named,"Which object did I pick up first, the banana or the orange?",banana|orange,banana
+T01.MOV,order_named,"Which object did I pick up first, the orange or the banana?",orange|banana,banana
+T01.MOV,order_open,What object did I pick up first? Answer in a few words.,banana|orange,banana
+T01.MOV,order_open,What object did I pick up last? Answer in a few words.,banana|orange,orange
+T02.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T02.MOV,presence,Is there a pear in the video? Answer yes or no.,yes|no,yes
+T02.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T02.MOV,action,Did I put the banana in the fridge? Answer yes or no.,yes|no,yes
+T02.MOV,action,Did I put the pear in the fridge? Answer yes or no.,yes|no,no
+T02.MOV,action,Did I put the orange in the fridge? Answer yes or no.,yes|no,no
+T02.MOV,action,Did I put the carrot in the fridge? Answer yes or no.,yes|no,no
+T02.MOV,count,How many things did I put in the fridge? Answer with a number.,1|2|3|4,1
+T02.MOV,start_end,Is there a banana on the shelf at the start of the video? Answer yes or no.,yes|no,no
+T02.MOV,start_end,Is there a banana on the shelf at the end of the video? Answer yes or no.,yes|no,yes
+T03.MOV,presence,Is there a pear in the video? Answer yes or no.,yes|no,yes
+T03.MOV,presence,Is there an orange in the video? Answer yes or no.,yes|no,yes
+T03.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T03.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T03.MOV,action,Did I pick up the pear? Answer yes or no.,yes|no,yes
+T03.MOV,action,Did I pick up the orange? Answer yes or no.,yes|no,yes
+T03.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+T03.MOV,action,Did I pick up the carrot? Answer yes or no.,yes|no,no
+T03.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+T03.MOV,order_letter,Which object did I pick up first? A) pear B) orange. Answer with the letter.,a|b,a
+T03.MOV,order_letter,Which object did I pick up first? A) orange B) pear. Answer with the letter.,a|b,b
+T03.MOV,order_named,"Which object did I pick up first, the pear or the orange?",pear|orange,pear
+T03.MOV,order_named,"Which object did I pick up first, the orange or the pear?",orange|pear,pear
+T03.MOV,order_open,What object did I pick up first? Answer in a few words.,pear|orange,pear
+T03.MOV,order_open,What object did I pick up last? Answer in a few words.,pear|orange,orange
+T04.MOV,presence,Is there an orange in the video? Answer yes or no.,yes|no,yes
+T04.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T04.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T04.MOV,action,Did I pick up the orange? Answer yes or no.,yes|no,yes
+T04.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+T04.MOV,action,Did I pick up the pear? Answer yes or no.,yes|no,no
+T04.MOV,action,Did I pick up the carrot? Answer yes or no.,yes|no,no
+T04.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,1
+T05.MOV,presence,Is there a lime in the video? Answer yes or no.,yes|no,yes
+T05.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T05.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T05.MOV,action,Did I put the lime in the fridge? Answer yes or no.,yes|no,yes
+T05.MOV,action,Did I put the banana in the fridge? Answer yes or no.,yes|no,no
+T05.MOV,action,Did I put the orange in the fridge? Answer yes or no.,yes|no,no
+T05.MOV,action,Did I put the pear in the fridge? Answer yes or no.,yes|no,no
+T05.MOV,action,Did I put the carrot in the fridge? Answer yes or no.,yes|no,no
+T05.MOV,count,How many things did I put in the fridge? Answer with a number.,1|2|3|4,1
+T05.MOV,start_end,Is there a lime on the shelf at the start of the video? Answer yes or no.,yes|no,no
+T05.MOV,start_end,Is there a lime on the shelf at the end of the video? Answer yes or no.,yes|no,yes
+T06.MOV,presence,Is there an orange in the video? Answer yes or no.,yes|no,yes
+T06.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T06.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T06.MOV,action,Did I put the orange in the fridge? Answer yes or no.,yes|no,yes
+T06.MOV,action,Did I put the banana in the fridge? Answer yes or no.,yes|no,yes
+T06.MOV,action,Did I put the carrot in the fridge? Answer yes or no.,yes|no,no
+T06.MOV,count,How many things did I put in the fridge? Answer with a number.,1|2|3|4,2
+T06.MOV,start_end,Is there an orange on the shelf at the start of the video? Answer yes or no.,yes|no,no
+T06.MOV,start_end,Is there an orange on the shelf at the end of the video? Answer yes or no.,yes|no,yes
+T06.MOV,order_letter,What did I put in the fridge first? A) orange B) banana. Answer with the letter.,a|b,a
+T06.MOV,order_letter,What did I put in the fridge first? A) banana B) orange. Answer with the letter.,a|b,b
+T06.MOV,order_named,"What did I put in the fridge first, the orange or the banana?",orange|banana,orange
+T06.MOV,order_named,"What did I put in the fridge first, the banana or the orange?",banana|orange,orange
+T06.MOV,order_open,What did I put in the fridge first? Answer in a few words.,orange|banana,orange
+T06.MOV,order_open,What did I put in the fridge last? Answer in a few words.,orange|banana,banana
+T07.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T07.MOV,presence,Is there an orange in the video? Answer yes or no.,yes|no,yes
+T07.MOV,presence,Is there a pear in the video? Answer yes or no.,yes|no,yes
+T07.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T07.MOV,action,Did I put the banana in the fridge? Answer yes or no.,yes|no,yes
+T07.MOV,action,Did I put the orange in the fridge? Answer yes or no.,yes|no,yes
+T07.MOV,action,Did I put the pear in the fridge? Answer yes or no.,yes|no,yes
+T07.MOV,action,Did I put the carrot in the fridge? Answer yes or no.,yes|no,no
+T07.MOV,count,How many things did I put in the fridge? Answer with a number.,1|2|3|4,3
+T07.MOV,start_end,Is there a banana on the shelf at the start of the video? Answer yes or no.,yes|no,no
+T07.MOV,start_end,Is there a banana on the shelf at the end of the video? Answer yes or no.,yes|no,yes
+T07.MOV,order_letter,What did I put in the fridge first? A) banana B) orange. Answer with the letter.,a|b,a
+T07.MOV,order_letter,What did I put in the fridge first? A) orange B) banana. Answer with the letter.,a|b,b
+T07.MOV,order_named,"What did I put in the fridge first, the banana or the orange?",banana|orange,banana
+T07.MOV,order_named,"What did I put in the fridge first, the orange or the banana?",orange|banana,banana
+T07.MOV,order_open,What did I put in the fridge first? Answer in a few words.,banana|orange,banana
+T07.MOV,order_open,What did I put in the fridge last? Answer in a few words.,orange|pear,pear
+T08.MOV,presence,Is there a lime in the video? Answer yes or no.,yes|no,yes
+T08.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T08.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T08.MOV,action,Did I put the lime in the fridge? Answer yes or no.,yes|no,yes
+T08.MOV,action,Did I put the banana in the fridge? Answer yes or no.,yes|no,no
+T08.MOV,action,Did I put the orange in the fridge? Answer yes or no.,yes|no,no
+T08.MOV,action,Did I put the pear in the fridge? Answer yes or no.,yes|no,no
+T08.MOV,action,Did I put the carrot in the fridge? Answer yes or no.,yes|no,no
+T08.MOV,count,How many things did I put in the fridge? Answer with a number.,1|2|3|4,1
+T08.MOV,start_end,Is there a lime on the shelf at the start of the video? Answer yes or no.,yes|no,no
+T09.MOV,presence,Is there a lime in the video? Answer yes or no.,yes|no,yes
+T09.MOV,presence,Is there a pear in the video? Answer yes or no.,yes|no,yes
+T09.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T09.MOV,action,Did I put the lime in the fridge? Answer yes or no.,yes|no,yes
+T09.MOV,action,Did I put the pear in the fridge? Answer yes or no.,yes|no,no
+T09.MOV,action,Did I put the carrot in the fridge? Answer yes or no.,yes|no,no
+T09.MOV,count,How many things did I put in the fridge? Answer with a number.,1|2|3|4,1
+T09.MOV,start_end,Is there a lime on the shelf at the start of the video? Answer yes or no.,yes|no,no
+T09.MOV,start_end,Is there a lime on the shelf at the end of the video? Answer yes or no.,yes|no,yes
+T09.MOV,presence,Is there an orange in the video? Answer yes or no.,yes|no,yes
+T09.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T09.MOV,action,Did I pick up the orange? Answer yes or no.,yes|no,yes
+T09.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,yes
+T09.MOV,action,Did I pick up the pear? Answer yes or no.,yes|no,no
+T09.MOV,action,Did I pick up the carrot? Answer yes or no.,yes|no,no
+T09.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+T09.MOV,order_letter,Which object did I pick up first? A) orange B) banana. Answer with the letter.,a|b,a
+T09.MOV,order_letter,Which object did I pick up first? A) banana B) orange. Answer with the letter.,a|b,b
+T09.MOV,order_named,"Which object did I pick up first, the orange or the banana?",orange|banana,orange
+T09.MOV,order_named,"Which object did I pick up first, the banana or the orange?",banana|orange,orange
+T09.MOV,order_open,What object did I pick up first? Answer in a few words.,orange|banana,orange
+T09.MOV,order_open,What object did I pick up last? Answer in a few words.,orange|banana,banana
+T10.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T10.MOV,start_end,How many eggs are on the shelf at the start of the video? Answer with a number.,0|1|2|3|4|5|6,0
+T10.MOV,start_end,How many eggs are on the shelf at the end of the video? Answer with a number.,0|1|2|3|4|5|6,4
+T10.MOV,action,Are eggs added? Answer yes or no.,yes|no,yes
+T10.MOV,action,Are eggs removed? Answer yes or no.,yes|no,no
+T10.MOV,order_named,Does the number of eggs on the shelf go up or down? Answer up or down.,up|down,up
+T10.MOV,order_named,Does the number of eggs on the shelf go down or up? Answer down or up.,down|up,up

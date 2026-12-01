@@ -7,11 +7,19 @@ question by question with the Mac runs.
 - **Ask** tab: pick a video, choose a frame selector and budget, and ask a question. With "side by side" on, it
   runs uniform and the chosen selector, then shows each answer, the chosen frames on a timeline (with the
   motion curve), end-to-end latency split into select / decode / prefill / answer, and peak GPU memory.
-- **Benchmark** tab: runs `questions.csv` over the clips copied into the app's Documents folder and writes a
-  results CSV you can share back to the Mac.
+- **Benchmark** tab: runs `questions.csv` (the 227 questions of the two fridge sets, `fridge/` and `fridge2/`)
+  over the clips copied into the app's Documents folder and writes a results CSV you can share back to the Mac.
 
-**Adaptive algorithm** (on by default in the Ask tab; `Sources/Adaptive.swift`, write-up in
-`experiments/2026-11-25-adaptive.md`):
+The app is scoped to the fridge clips: the Ask tab builds questions from their objects (yogurt, pickles,
+mustard, ketchup, lemon, banana, orange, pear, lime, eggs) in the wording the evaluation sets use
+(`Sources/FridgeQuestions.swift`). Open questions such as "What is the person doing?" still work, but the
+500M model answers them loosely ("Opening the refrigerator." for the pickle-jar clip, in Python too).
+
+**Default since the fridge tests:** 8 scene-aware frames in one look, with question routing ("Second look:
+None"). The full adaptive algorithm below did not carry over to new footage; this part did
+(`experiments/2026-12-01-fridge2.md`).
+
+**Adaptive algorithm** (`Sources/Adaptive.swift`, write-up in `experiments/2026-11-25-adaptive.md`):
 1. It picks 8 scene-aware frames.
 2. It answers from 4 of them, routing by question: start/end questions use that end's frame, and time-order
    questions compare the clip forward and reversed.
@@ -60,5 +68,5 @@ above. There are no macros to trust on this stack.
 
 ## Benchmark clips
 
-Copy the `.MOV` files named in `questions.csv` to Files › On My iPhone › AnalyzeLite (AirDrop to Files, or
+Copy `fridge/F01.MOV`–`F08.MOV` and `fridge2/T01.MOV`–`T10.MOV` (the names in `questions.csv`) to Files › On My iPhone › AnalyzeLite (AirDrop to Files, or
 drag them onto the app in Finder's iPhone view under Files). The Benchmark tab shows how many it found.
