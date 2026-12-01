@@ -1,0 +1,20 @@
+130 questions, 10 clips
+
+Building up:
+baseline: 8 uniform frames in one prompt       62.3% [58%, 67%]  temporal  49%  other  69%  frames 8.0  2nd look   0%  scanned   0%  vs baseline +0/-0 p=1.00
++1 which frames: 8 scene-aware frames          60.8% [57%, 64%]  temporal  49%  other  67%  frames 8.0  2nd look   0%  scanned 100%  vs baseline +8/-10 p=0.81
++2 where to look: question routing             63.1% [59%, 69%]  temporal  56%  other  67%  frames 8.0  2nd look   0%  scanned 100%  vs baseline +13/-12 p=1.00
++3 how many: look 1, look 2 only if unsure     56.2% [50%, 62%]  temporal  44%  other  62%  frames 5.2  2nd look  30%  scanned 100%  vs baseline +11/-19 p=0.20
+   (threshold per held-out clip: median 0.48, range 0.00-0.65)
+
+The final algorithm (1+2+3) with one idea taken out:
+final algorithm                                56.2% [50%, 62%]  temporal  44%  other  62%  frames 5.2  2nd look  30%  scanned 100%  vs baseline +11/-19 p=0.20
+  -1: uniform frames instead of scene-aware    64.6% [57%, 72%]  temporal  53%  other  71%  frames 4.0  2nd look   1%  scanned   0%  vs baseline +17/-14 p=0.72
+  -2: no routing (best-scoring answer)         59.2% [50%, 67%]  temporal  44%  other  67%  frames 4.1  2nd look   2%  scanned 100%  vs baseline +10/-14 p=0.54
+  -3: all 8 frames in one prompt               63.1% [59%, 69%]  temporal  56%  other  67%  frames 8.0  2nd look   0%  scanned 100%  vs baseline +13/-12 p=1.00
+  -3: always both looks                        58.5% [54%, 64%]  temporal  44%  other  66%  frames 8.0  2nd look   0%  scanned 100%  vs baseline +8/-13 p=0.38
+  -3: first look only (4 frames)               59.2% [52%, 66%]  temporal  44%  other  67%  frames 4.0  2nd look   0%  scanned 100%  vs baseline +14/-18 p=0.60
+
+Speed option (4: when to go adaptive): first look from uniform frames, no scan; scan only when unsure
+  4 uniform, then 4 scene-aware if unsure      64.6% [57%, 72%]  temporal  53%  other  71%  frames 4.0  2nd look   1%  scanned   1%  vs baseline +17/-14 p=0.72
+   (threshold per held-out clip: median 0.00, range 0.00-0.01)

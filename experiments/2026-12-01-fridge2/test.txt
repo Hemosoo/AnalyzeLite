@@ -1,0 +1,14 @@
+130 questions, 10 clips; second-look threshold 0.05 (second look on 8%); 0 questions answered by per-frame checks
+
+baseline: 8 uniform frames, free text    62.3% (81/130)  time  49% (22/45)  other  69% (59/85)  vs baseline +0/-0 p=1.000
+adaptive algorithm                       56.9% (74/130)  time  42% (19/45)  other  65% (55/85)  vs baseline +12/-19 p=0.281
+scene-aware + routing, 8 frames          63.1% (82/130)  time  56% (25/45)  other  67% (57/85)  vs baseline +13/-12 p=1.000
+
+By question type (baseline / adaptive / scene-aware + routing / adaptive + per-frame checks):
+  action        27 / 25 / 25 / 25  of 42
+  count          2 /  2 /  3 /  2  of 10
+  order_letter   5 /  6 /  8 /  6  of 10
+  order_named    7 /  4 /  4 /  4  of 12
+  order_open     5 /  3 /  4 /  3  of 10
+  presence      30 / 28 / 29 / 28  of 33
+  start_end      5 /  6 /  9 /  6  of 13
