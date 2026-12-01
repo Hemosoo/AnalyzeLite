@@ -13,7 +13,7 @@ the same `ffmpeg` command as `fridge/`. Nothing was tuned on them. Unlike the fi
 | T05 | IMG_1060 | banana, orange, pear | put in half a lime |
 | T06 | IMG_1061 | empty | put in an orange, then a banana |
 | T07 | IMG_1062 | empty | put in a banana, then an orange, then a pear (the camera pans midway) |
-| T08 | IMG_1063 | banana, orange, pear | a half lime is shown, then goes behind the pear (not in `clips.csv` until confirmed) |
+| T08 | IMG_1063 | banana, orange, pear | put in half a lime, hidden behind the pear (so "is there a lime on the shelf at the end?" is left out) |
 | T09 | IMG_1064 | banana, orange, pear | put in a lime, take out the orange, then the banana |
 | T10 | IMG_1065 | empty | put in 4 eggs, one at a time |
 

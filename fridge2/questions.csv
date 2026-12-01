@@ -90,6 +90,16 @@ T07.MOV,order_named,"What did I put in the fridge first, the banana or the orang
 T07.MOV,order_named,"What did I put in the fridge first, the orange or the banana?",orange|banana,banana
 T07.MOV,order_open,What did I put in the fridge first? Answer in a few words.,banana|orange,banana
 T07.MOV,order_open,What did I put in the fridge last? Answer in a few words.,orange|pear,pear
+T08.MOV,presence,Is there a lime in the video? Answer yes or no.,yes|no,yes
+T08.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T08.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T08.MOV,action,Did I put the lime in the fridge? Answer yes or no.,yes|no,yes
+T08.MOV,action,Did I put the banana in the fridge? Answer yes or no.,yes|no,no
+T08.MOV,action,Did I put the orange in the fridge? Answer yes or no.,yes|no,no
+T08.MOV,action,Did I put the pear in the fridge? Answer yes or no.,yes|no,no
+T08.MOV,action,Did I put the carrot in the fridge? Answer yes or no.,yes|no,no
+T08.MOV,count,How many things did I put in the fridge? Answer with a number.,1|2|3|4,1
+T08.MOV,start_end,Is there a lime on the shelf at the start of the video? Answer yes or no.,yes|no,no
 T09.MOV,presence,Is there a lime in the video? Answer yes or no.,yes|no,yes
 T09.MOV,presence,Is there a pear in the video? Answer yes or no.,yes|no,yes
 T09.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
