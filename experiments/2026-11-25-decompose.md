@@ -44,8 +44,8 @@ Record `heldout/clips.csv` and run:
 uv run exp_decompose.py path/to/heldout-clips runs/heldout-decompose.json --questions heldout/questions.csv
 ```
 
-(`heldout/questions.csv` has one broken row: HO_04's "What object did I pick up last?" lists pen|cup but
-its answer is notebook.)
+(`heldout/questions.csv` had one broken row, HO_04's "What object did I pick up last?" listing pen|cup while
+its answer is notebook; fixed 2026-12-01 in `make_questions.py`, which now offers the last two objects.)
 
 ## Cost
 

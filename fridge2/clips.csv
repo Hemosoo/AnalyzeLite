@@ -1,0 +1,11 @@
+clip,kind,events,still,absent
+T01.MOV,pick,banana|orange,pear,carrot
+T02.MOV,put,banana,pear|orange,carrot
+T03.MOV,pick,pear|orange,banana,carrot
+T04.MOV,pick,orange,banana|pear,carrot
+T05.MOV,put,lime,banana|orange|pear,carrot
+T06.MOV,put,orange|banana,,carrot
+T07.MOV,put,banana|orange|pear,,carrot
+T09.MOV,put,lime,pear,carrot
+T09.MOV,pick,orange|banana,pear,carrot
+T10.MOV,count,eggs|0|4|on the shelf,,carrot

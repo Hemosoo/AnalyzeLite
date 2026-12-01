@@ -53,7 +53,7 @@ HO_04.MOV,order_letter,Which object did I pick up first? A) cup B) pen. Answer w
 HO_04.MOV,order_named,"Which object did I pick up first, the pen or the cup?",pen|cup,pen
 HO_04.MOV,order_named,"Which object did I pick up first, the cup or the pen?",cup|pen,pen
 HO_04.MOV,order_open,What object did I pick up first? Answer in a few words.,pen|cup,pen
-HO_04.MOV,order_open,What object did I pick up last? Answer in a few words.,pen|cup,notebook
+HO_04.MOV,order_open,What object did I pick up last? Answer in a few words.,cup|notebook,notebook
 HO_05.MOV,action,Does the person show a open palm? Answer yes or no.,yes|no,yes
 HO_05.MOV,action,Does the person show a thumbs up? Answer yes or no.,yes|no,yes
 HO_05.MOV,action,Does the person show a thumbs down? Answer yes or no.,yes|no,no

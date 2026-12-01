@@ -5,13 +5,15 @@ the same bias controls as questions.csv (both option orders, absent and untouche
 
 heldout/clips.csv columns (| separates items, in the order they happen):
     clip      file name in the clips folder
-    kind      pick | gesture | state | count
+    kind      pick | put | gesture | state | count
     events    pick: objects picked up, in order ("mug|keys")
+              put: objects put down into the scene, in order ("orange|banana")
               gesture: gestures in order ("thumbs up|open palm")
               state: "<object>|<start state>|<end state>|<question about the state>|<verb for the change>",
                      e.g. "laptop|open|closed|Is the laptop open?|close" (the state question must be true at the start)
               count: "<things>|<start count>|<end count>|<where>", e.g. "coins|1|3|on the table"
-    still     objects visible but never touched (pick), or "" for the other kinds
+    still     objects visible but never touched (pick, put), or "" for the other kinds
+A clip may have several rows (e.g. one put and one pick row); repeated questions are kept once.
     absent    an object that is not in the clip
 """
 import argparse
@@ -37,8 +39,12 @@ def letters(stem, options, truth, suffix=LETTER):
     return rows
 
 
+def a_(o):
+    return "an" if o[0] in "aeiou" else "a"
+
+
 def there(o):
-    return f"Are there {o} in the video?" if o.endswith("s") and not o.endswith("ss") else f"Is there a {o} in the video?"
+    return f"Are there {o} in the video?" if o.endswith("s") and not o.endswith("ss") else f"Is there {a_(o)} {o} in the video?"
 
 
 def key(name):
@@ -60,8 +66,30 @@ def pick(c):
         for x, y in ((a, b), (b, a)):
             rows.append(("order_named", f"Which object did I pick up first, the {x} or the {y}?", f"{key(x)}|{key(y)}", key(first)))
         ch = "|".join(key(o) for o in pair)
+        ch_last = "|".join(key(o) for o in objs[-2:])  # the answer must be among the choices (3+ objects)
         rows += [("order_open", f"What object did I pick up first? Answer in a few words.", ch, key(first)),
-                 ("order_open", f"What object did I pick up last? Answer in a few words.", ch, key(last))]
+                 ("order_open", f"What object did I pick up last? Answer in a few words.", ch_last, key(last))]
+    return rows
+
+
+def put(c):
+    """Objects put into the scene (e.g. into the fridge), in order; `still` objects are there all along."""
+    objs, still = c["events"].split("|"), [s for s in c["still"].split("|") if s]
+    on = lambda o: f"Are there {o} on the shelf" if o.endswith("s") and not o.endswith("ss") else f"Is there {a_(o)} {o} on the shelf"
+    rows = [("presence",) + yn(there(o)[:-1], True) for o in objs + still[:1]]
+    rows += [("presence",) + yn(there(c["absent"])[:-1], False)]
+    rows += [("action",) + yn(f"Did I put the {o} in the fridge?", True) for o in objs]
+    rows += [("action",) + yn(f"Did I put the {s} in the fridge?", False) for s in still + [c["absent"]]]
+    rows += [("count", f"How many things did I put in the fridge? {NUMBER}", "1|2|3|4", str(len(objs)))]
+    rows += [("start_end",) + yn(f"{on(objs[0])} at the start of the video?", False),
+             ("start_end",) + yn(f"{on(objs[0])} at the end of the video?", True)]
+    if len(objs) >= 2:
+        first, last, pair = objs[0], objs[-1], objs[:2]
+        rows += [("order_letter",) + r for r in letters("What did I put in the fridge first?", pair, first)]
+        for x, y in ((pair[0], pair[1]), (pair[1], pair[0])):
+            rows.append(("order_named", f"What did I put in the fridge first, the {x} or the {y}?", f"{key(x)}|{key(y)}", key(first)))
+        rows += [("order_open", "What did I put in the fridge first? Answer in a few words.", "|".join(key(o) for o in pair), key(first)),
+                 ("order_open", "What did I put in the fridge last? Answer in a few words.", "|".join(key(o) for o in objs[-2:]), key(last))]
     return rows
 
 
@@ -85,7 +113,7 @@ def gesture(c):
 def state(c):
     obj, start, end, q, verb = c["events"].split("|")
     stem = q.rstrip("?")
-    rows = [("presence",) + yn(f"Is there a {obj} in the video?", True),
+    rows = [("presence",) + yn(f"Is there {a_(obj)} {obj} in the video?", True),
             ("presence",) + yn(there(c["absent"]), False),
             ("start_end",) + yn(f"{stem} at the start of the video?", True),
             ("start_end",) + yn(f"{stem} at the end of the video?", False)]
@@ -115,8 +143,9 @@ def main():
     out = []
     with open(args.clips_csv) as f:
         for c in csv.DictReader(f):
-            for t, q, ch, a in {"pick": pick, "gesture": gesture, "state": state, "count": count}[c["kind"]](c):
-                out.append({"clip": c["clip"], "type": t, "question": q, "choices": ch, "answer": a})
+            for t, q, ch, a in {"pick": pick, "put": put, "gesture": gesture, "state": state, "count": count}[c["kind"]](c):
+                if not any(r["clip"] == c["clip"] and r["question"] == q for r in out):
+                    out.append({"clip": c["clip"], "type": t, "question": q, "choices": ch, "answer": a})
     with open(args.out_csv, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["clip", "type", "question", "choices", "answer"])
         w.writeheader()

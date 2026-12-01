@@ -1,0 +1,121 @@
+clip,type,question,choices,answer
+T01.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T01.MOV,presence,Is there an orange in the video? Answer yes or no.,yes|no,yes
+T01.MOV,presence,Is there a pear in the video? Answer yes or no.,yes|no,yes
+T01.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T01.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,yes
+T01.MOV,action,Did I pick up the orange? Answer yes or no.,yes|no,yes
+T01.MOV,action,Did I pick up the pear? Answer yes or no.,yes|no,no
+T01.MOV,action,Did I pick up the carrot? Answer yes or no.,yes|no,no
+T01.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+T01.MOV,order_letter,Which object did I pick up first? A) banana B) orange. Answer with the letter.,a|b,a
+T01.MOV,order_letter,Which object did I pick up first? A) orange B) banana. Answer with the letter.,a|b,b
+T01.MOV,order_named,"Which object did I pick up first, the banana or the orange?",banana|orange,banana
+T01.MOV,order_named,"Which object did I pick up first, the orange or the banana?",orange|banana,banana
+T01.MOV,order_open,What object did I pick up first? Answer in a few words.,banana|orange,banana
+T01.MOV,order_open,What object did I pick up last? Answer in a few words.,banana|orange,orange
+T02.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T02.MOV,presence,Is there a pear in the video? Answer yes or no.,yes|no,yes
+T02.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T02.MOV,action,Did I put the banana in the fridge? Answer yes or no.,yes|no,yes
+T02.MOV,action,Did I put the pear in the fridge? Answer yes or no.,yes|no,no
+T02.MOV,action,Did I put the orange in the fridge? Answer yes or no.,yes|no,no
+T02.MOV,action,Did I put the carrot in the fridge? Answer yes or no.,yes|no,no
+T02.MOV,count,How many things did I put in the fridge? Answer with a number.,1|2|3|4,1
+T02.MOV,start_end,Is there a banana on the shelf at the start of the video? Answer yes or no.,yes|no,no
+T02.MOV,start_end,Is there a banana on the shelf at the end of the video? Answer yes or no.,yes|no,yes
+T03.MOV,presence,Is there a pear in the video? Answer yes or no.,yes|no,yes
+T03.MOV,presence,Is there an orange in the video? Answer yes or no.,yes|no,yes
+T03.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T03.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T03.MOV,action,Did I pick up the pear? Answer yes or no.,yes|no,yes
+T03.MOV,action,Did I pick up the orange? Answer yes or no.,yes|no,yes
+T03.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+T03.MOV,action,Did I pick up the carrot? Answer yes or no.,yes|no,no
+T03.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+T03.MOV,order_letter,Which object did I pick up first? A) pear B) orange. Answer with the letter.,a|b,a
+T03.MOV,order_letter,Which object did I pick up first? A) orange B) pear. Answer with the letter.,a|b,b
+T03.MOV,order_named,"Which object did I pick up first, the pear or the orange?",pear|orange,pear
+T03.MOV,order_named,"Which object did I pick up first, the orange or the pear?",orange|pear,pear
+T03.MOV,order_open,What object did I pick up first? Answer in a few words.,pear|orange,pear
+T03.MOV,order_open,What object did I pick up last? Answer in a few words.,pear|orange,orange
+T04.MOV,presence,Is there an orange in the video? Answer yes or no.,yes|no,yes
+T04.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T04.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T04.MOV,action,Did I pick up the orange? Answer yes or no.,yes|no,yes
+T04.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,no
+T04.MOV,action,Did I pick up the pear? Answer yes or no.,yes|no,no
+T04.MOV,action,Did I pick up the carrot? Answer yes or no.,yes|no,no
+T04.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,1
+T05.MOV,presence,Is there a lime in the video? Answer yes or no.,yes|no,yes
+T05.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T05.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T05.MOV,action,Did I put the lime in the fridge? Answer yes or no.,yes|no,yes
+T05.MOV,action,Did I put the banana in the fridge? Answer yes or no.,yes|no,no
+T05.MOV,action,Did I put the orange in the fridge? Answer yes or no.,yes|no,no
+T05.MOV,action,Did I put the pear in the fridge? Answer yes or no.,yes|no,no
+T05.MOV,action,Did I put the carrot in the fridge? Answer yes or no.,yes|no,no
+T05.MOV,count,How many things did I put in the fridge? Answer with a number.,1|2|3|4,1
+T05.MOV,start_end,Is there a lime on the shelf at the start of the video? Answer yes or no.,yes|no,no
+T05.MOV,start_end,Is there a lime on the shelf at the end of the video? Answer yes or no.,yes|no,yes
+T06.MOV,presence,Is there an orange in the video? Answer yes or no.,yes|no,yes
+T06.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T06.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T06.MOV,action,Did I put the orange in the fridge? Answer yes or no.,yes|no,yes
+T06.MOV,action,Did I put the banana in the fridge? Answer yes or no.,yes|no,yes
+T06.MOV,action,Did I put the carrot in the fridge? Answer yes or no.,yes|no,no
+T06.MOV,count,How many things did I put in the fridge? Answer with a number.,1|2|3|4,2
+T06.MOV,start_end,Is there an orange on the shelf at the start of the video? Answer yes or no.,yes|no,no
+T06.MOV,start_end,Is there an orange on the shelf at the end of the video? Answer yes or no.,yes|no,yes
+T06.MOV,order_letter,What did I put in the fridge first? A) orange B) banana. Answer with the letter.,a|b,a
+T06.MOV,order_letter,What did I put in the fridge first? A) banana B) orange. Answer with the letter.,a|b,b
+T06.MOV,order_named,"What did I put in the fridge first, the orange or the banana?",orange|banana,orange
+T06.MOV,order_named,"What did I put in the fridge first, the banana or the orange?",banana|orange,orange
+T06.MOV,order_open,What did I put in the fridge first? Answer in a few words.,orange|banana,orange
+T06.MOV,order_open,What did I put in the fridge last? Answer in a few words.,orange|banana,banana
+T07.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T07.MOV,presence,Is there an orange in the video? Answer yes or no.,yes|no,yes
+T07.MOV,presence,Is there a pear in the video? Answer yes or no.,yes|no,yes
+T07.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T07.MOV,action,Did I put the banana in the fridge? Answer yes or no.,yes|no,yes
+T07.MOV,action,Did I put the orange in the fridge? Answer yes or no.,yes|no,yes
+T07.MOV,action,Did I put the pear in the fridge? Answer yes or no.,yes|no,yes
+T07.MOV,action,Did I put the carrot in the fridge? Answer yes or no.,yes|no,no
+T07.MOV,count,How many things did I put in the fridge? Answer with a number.,1|2|3|4,3
+T07.MOV,start_end,Is there a banana on the shelf at the start of the video? Answer yes or no.,yes|no,no
+T07.MOV,start_end,Is there a banana on the shelf at the end of the video? Answer yes or no.,yes|no,yes
+T07.MOV,order_letter,What did I put in the fridge first? A) banana B) orange. Answer with the letter.,a|b,a
+T07.MOV,order_letter,What did I put in the fridge first? A) orange B) banana. Answer with the letter.,a|b,b
+T07.MOV,order_named,"What did I put in the fridge first, the banana or the orange?",banana|orange,banana
+T07.MOV,order_named,"What did I put in the fridge first, the orange or the banana?",orange|banana,banana
+T07.MOV,order_open,What did I put in the fridge first? Answer in a few words.,banana|orange,banana
+T07.MOV,order_open,What did I put in the fridge last? Answer in a few words.,orange|pear,pear
+T09.MOV,presence,Is there a lime in the video? Answer yes or no.,yes|no,yes
+T09.MOV,presence,Is there a pear in the video? Answer yes or no.,yes|no,yes
+T09.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T09.MOV,action,Did I put the lime in the fridge? Answer yes or no.,yes|no,yes
+T09.MOV,action,Did I put the pear in the fridge? Answer yes or no.,yes|no,no
+T09.MOV,action,Did I put the carrot in the fridge? Answer yes or no.,yes|no,no
+T09.MOV,count,How many things did I put in the fridge? Answer with a number.,1|2|3|4,1
+T09.MOV,start_end,Is there a lime on the shelf at the start of the video? Answer yes or no.,yes|no,no
+T09.MOV,start_end,Is there a lime on the shelf at the end of the video? Answer yes or no.,yes|no,yes
+T09.MOV,presence,Is there an orange in the video? Answer yes or no.,yes|no,yes
+T09.MOV,presence,Is there a banana in the video? Answer yes or no.,yes|no,yes
+T09.MOV,action,Did I pick up the orange? Answer yes or no.,yes|no,yes
+T09.MOV,action,Did I pick up the banana? Answer yes or no.,yes|no,yes
+T09.MOV,action,Did I pick up the pear? Answer yes or no.,yes|no,no
+T09.MOV,action,Did I pick up the carrot? Answer yes or no.,yes|no,no
+T09.MOV,count,How many objects did I pick up? Answer with a number.,1|2|3,2
+T09.MOV,order_letter,Which object did I pick up first? A) orange B) banana. Answer with the letter.,a|b,a
+T09.MOV,order_letter,Which object did I pick up first? A) banana B) orange. Answer with the letter.,a|b,b
+T09.MOV,order_named,"Which object did I pick up first, the orange or the banana?",orange|banana,orange
+T09.MOV,order_named,"Which object did I pick up first, the banana or the orange?",banana|orange,orange
+T09.MOV,order_open,What object did I pick up first? Answer in a few words.,orange|banana,orange
+T09.MOV,order_open,What object did I pick up last? Answer in a few words.,orange|banana,banana
+T10.MOV,presence,Is there a carrot in the video? Answer yes or no.,yes|no,no
+T10.MOV,start_end,How many eggs are on the shelf at the start of the video? Answer with a number.,0|1|2|3|4|5|6,0
+T10.MOV,start_end,How many eggs are on the shelf at the end of the video? Answer with a number.,0|1|2|3|4|5|6,4
+T10.MOV,action,Are eggs added? Answer yes or no.,yes|no,yes
+T10.MOV,action,Are eggs removed? Answer yes or no.,yes|no,no
+T10.MOV,order_named,Does the number of eggs on the shelf go up or down? Answer up or down.,up|down,up
+T10.MOV,order_named,Does the number of eggs on the shelf go down or up? Answer down or up.,down|up,up
