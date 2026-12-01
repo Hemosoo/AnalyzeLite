@@ -40,6 +40,24 @@ Trust & Enable. (From the command line, add `-skipMacroValidation` to `xcodebuil
 
 MLX needs the GPU, so the app does not run in the Simulator.
 
+### Older Mac: Xcode 15.3 (macOS 13.5 or later)
+
+`project-xcode15.yml` builds the same sources against the oldest MLX stack that runs SmolVLM2
+(mlx-swift-examples 2.25.4, mlx-swift 0.25.6, every package pinned) with an iOS 17 target. Xcode 15.2 is one
+step too old: mlx-swift 0.25 needs Swift 5.10. `Sources/Compat15.swift` fills in what that stack names
+differently or lacks (it compiles to nothing with `project.yml`), including a KV cache that can be copied,
+so follow-up questions and option scoring work as in the current build. Not yet built on a real Mac.
+
+```
+cd ios/AnalyzeLite
+xcodegen --spec project-xcode15.yml      # writes AnalyzeLite-Xcode15.xcodeproj
+open AnalyzeLite-Xcode15.xcodeproj
+```
+
+If several Xcodes are installed, open the project with Xcode 15.3 (right-click › Open With), or select it
+for the command line with `sudo xcode-select -s /Applications/Xcode-15.3.app`. Signing and running are as
+above. There are no macros to trust on this stack.
+
 ## Benchmark clips
 
 Copy the `.MOV` files named in `questions.csv` to Files › On My iPhone › AnalyzeLite (AirDrop to Files, or

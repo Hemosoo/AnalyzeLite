@@ -5,9 +5,11 @@
 import CoreImage
 import Foundation
 import Observation
+#if canImport(MLXHuggingFace)  // mlx-swift-lm (project.yml); without it, the Xcode 15 stack (see Compat15.swift)
 import HuggingFace
-import MLX
 import MLXHuggingFace
+#endif
+import MLX
 import MLXLMCommon
 import MLXVLM
 import Tokenizers
@@ -133,12 +135,18 @@ final class VideoQA {
         status = "Downloading SmolVLM2-500M (about 1 GB, first launch only)…"
         Memory.cacheLimit = 64 * 1024 * 1024
         do {
+            #if canImport(MLXHuggingFace)
             container = try await VLMModelFactory.shared.loadContainer(
                 from: #hubDownloader(), using: #huggingFaceTokenizerLoader(),
                 configuration: VLMRegistry.smolvlm
             ) { p in
                 Task { @MainActor in self.progress = p.fractionCompleted }
             }
+            #else
+            container = try await VLMModelFactory.shared.loadContainer(configuration: VLMRegistry.smolvlm) { p in
+                Task { @MainActor in self.progress = p.fractionCompleted }
+            }
+            #endif
             status = "Ready"
         } catch {
             status = "Load failed: \(error.localizedDescription)"

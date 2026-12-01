@@ -1,0 +1,67 @@
+# The same app for Xcode 15.3 (Swift 5.10, macOS 13.5+), on the oldest MLX stack that runs SmolVLM2:
+# mlx-swift-examples 2.25.4 + mlx-swift 0.25.6. Generate with:
+#   xcodegen --spec project-xcode15.yml        (writes AnalyzeLite-Xcode15.xcodeproj)
+# Every package is pinned: newer releases of most of them need Swift 6, and SwiftPM would pick those.
+# project.yml is the current version for Xcode 16.3+ (mlx-swift-lm). Sources/Compat15.swift bridges the two.
+name: AnalyzeLite-Xcode15
+options:
+  bundleIdPrefix: edu.upenn.analyzelite
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  mlx-swift-examples:
+    url: https://github.com/ml-explore/mlx-swift-examples
+    exactVersion: 2.25.4
+  mlx-swift:
+    url: https://github.com/ml-explore/mlx-swift
+    exactVersion: 0.25.6
+  swift-transformers:
+    url: https://github.com/huggingface/swift-transformers
+    exactVersion: 0.1.21
+  Jinja:
+    url: https://github.com/johnmai-dev/Jinja
+    exactVersion: 1.1.2
+  swift-collections:
+    url: https://github.com/apple/swift-collections
+    exactVersion: 1.1.4
+  swift-numerics:
+    url: https://github.com/apple/swift-numerics
+    exactVersion: 1.1.1
+  swift-argument-parser:
+    url: https://github.com/apple/swift-argument-parser
+    exactVersion: 1.4.0
+  GzipSwift:
+    url: https://github.com/1024jp/GzipSwift
+    exactVersion: 6.0.1
+targets:
+  AnalyzeLite:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - path: Resources
+        buildPhase: resources
+    dependencies:
+      - package: mlx-swift-examples
+        product: MLXVLM
+      - package: mlx-swift-examples
+        product: MLXLMCommon
+      - package: mlx-swift
+        product: MLX
+      - package: swift-transformers
+        product: Tokenizers
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        NSPhotoLibraryUsageDescription: Pick a video to ask questions about.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        SWIFT_STRICT_CONCURRENCY: minimal
+        TARGETED_DEVICE_FAMILY: "1"
+        DEVELOPMENT_TEAM: ""  # set your team in Xcode › Signing & Capabilities
+        CODE_SIGN_STYLE: Automatic
