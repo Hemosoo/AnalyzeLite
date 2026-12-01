@@ -1,4 +1,4 @@
-// Lets the same sources build with Xcode 15.3 (Swift 5.10) against mlx-swift-examples 2.25.4, the oldest
+// Lets the same sources build with Xcode 15.3/15.4 (Swift 5.10, macOS 14) against mlx-swift-examples 2.25.4, the oldest
 // MLX stack with SmolVLM2 (project-xcode15.yml). With mlx-swift-lm (project.yml, Xcode 16.3+) this file is
 // empty. It adds, for the old stack only, the few calls VideoQA.swift uses that the old stack names
 // differently or lacks: Memory, ModelContainer.perform(nonSendable:), Tokenizer.decode(tokenIds:), and a

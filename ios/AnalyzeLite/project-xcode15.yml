@@ -1,4 +1,4 @@
-# The same app for Xcode 15.3 (Swift 5.10, macOS 13.5+), on the oldest MLX stack that runs SmolVLM2:
+# The same app for Xcode 15.3/15.4 (Swift 5.10, macOS 14+), on the oldest MLX stack that runs SmolVLM2:
 # mlx-swift-examples 2.25.4 + mlx-swift 0.25.6. Generate with:
 #   xcodegen --spec project-xcode15.yml        (writes AnalyzeLite-Xcode15.xcodeproj)
 # Every package is pinned: newer releases of most of them need Swift 6, and SwiftPM would pick those.
