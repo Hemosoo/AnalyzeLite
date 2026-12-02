@@ -235,6 +235,33 @@ def segments_stable(s: Scan, k):
     return _distinct(s.index[[a + int(np.argmin(u[a:b])) for a, b in zip(bounds, bounds[1:]) if b > a]])
 
 
+def stabilized(s: Scan, crop=0.12, max_step=4.0):
+    """The scan with the camera's own movement taken out, for handheld clips. Each thumbnail is shifted back
+    by the camera's cumulative translation since the first one (sub-pixel phase correlation between
+    neighbours), then the borders are cropped so shifted-in edges don't count as change. Without this, shake
+    raises every frame's motion score and a slow pan can look like a new scene. A step larger than
+    `max_step` pixels (a hand sweeping through, not the camera) or a weak correlation counts as no movement."""
+    t = s.thumbs.astype(np.float32)
+    h, w = t.shape[1:]
+    win = cv2.createHanningWindow((w, h), cv2.CV_32F)
+    total, shifts = np.zeros(2), [np.zeros(2)]
+    for a, b in zip(t, t[1:]):
+        (dx, dy), response = cv2.phaseCorrelate(a.copy(), b.copy(), win)  # it windows its inputs in place
+        if response > 0.05 and np.hypot(dx, dy) <= max_step:
+            total = total + (dx, dy)
+        shifts.append(total.copy())
+    cy, cx = int(round(h * crop)), int(round(w * crop))
+    out = [cv2.warpAffine(img, np.float32([[1, 0, -dx], [0, 1, -dy]]), (w, h), flags=cv2.INTER_LINEAR,
+                          borderMode=cv2.BORDER_REPLICATE)[cy:h - cy, cx:w - cx]
+           for img, (dx, dy) in zip(t, shifts)]
+    return Scan(total=s.total, fps=s.fps, index=s.index, thumbs=np.stack(out))
+
+
+def segments_stable_mc(s: Scan, k):
+    """`segments_stable` on the stabilized scan: scenes and stillness measured with camera shake removed."""
+    return segments_stable(stabilized(s), k)
+
+
 def hybrid(s: Scan, k):
     """Half the budget as uniform anchors (so no stretch of the clip is skipped), the other half at motion
     quantiles (so busy moments get extra frames). A motion pick that lands in the same uniform slice as
@@ -256,7 +283,7 @@ def hybrid(s: Scan, k):
 
 
 SELECTORS = {"uniform", "uniform_stable", "motion", "segments",
-             "segments_stable", "diverse", "hybrid"}
+             "segments_stable", "segments_stable_mc", "diverse", "hybrid"}
 
 
 def valid_selector(name):
@@ -282,7 +309,7 @@ def select(path, method, k, stride=3):
         return uniform(probe(path)[0], k), None
     s = scan(path, stride)
     fn = {"motion": motion, "segments": segments, "diverse": diverse, "uniform_stable": uniform_stable,
-          "segments_stable": segments_stable, "hybrid": hybrid}[method]
+          "segments_stable": segments_stable, "segments_stable_mc": segments_stable_mc, "hybrid": hybrid}[method]
     return fn(s, k), s
 
 
