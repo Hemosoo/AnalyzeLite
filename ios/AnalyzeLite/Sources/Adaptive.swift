@@ -76,6 +76,23 @@ struct AdaptiveAnswer: Sendable {
     var peakMemoryMB: Double { looks.flatMap { [$0.forward.peakMemoryMB, $0.reversed?.peakMemoryMB ?? 0] }.max() ?? 0 }
 }
 
+/// questions.py's letter_permutations: every cyclic shift of a lettered question's options, as (question text,
+/// perm) where perm[j] is the original option shown as letter j. Empty for questions without lettered options.
+/// "… first? A) orange B) banana." -> [("… A) orange B) banana.", [0, 1]), ("… A) banana B) orange.", [1, 0])]
+func letterPermutations(_ question: String) -> [(text: String, perm: [Int])] {
+    guard let m = question.firstMatch(of: #/((?:[A-D]\) [^.]*?)(?: [A-D]\) [^.]*?)+)\./#) else { return [] }
+    let block = String(m.1)
+    let items = block.matches(of: #/[A-D]\) (.*?)(?= [A-D]\) |$)/#).map { String($0.1) }
+    let n = items.count
+    guard n >= 2 else { return [] }
+    let letters = ["A", "B", "C", "D"]
+    return (0 ..< n).map { shift in
+        let perm = (0 ..< n).map { ($0 + shift) % n }
+        let text = perm.enumerated().map { "\(letters[$0.offset])) \(items[$0.element])" }.joined(separator: " ")
+        return (question.replacingCharacters(in: m.1.startIndex ..< m.1.endIndex, with: text), perm)
+    }
+}
+
 /// "A" -> "A) yogurt" when the question lists lettered options, so the answer reads as the thing chosen.
 func spelledOut(_ answer: String, in question: String) -> String {
     guard answer.count == 1, let r = question.range(of: "\(answer)) ") else { return answer }
@@ -122,11 +139,40 @@ extension VideoQA {
             var s = f.scores ?? []
             var back: QAResult? = nil
             if route == .timeDirection {
-                let b = try await ask(
-                    url: url, question: question, selector: selector, k: k, options: options, generate: false,
-                    grounding: false, slots: slots, reverse: true)
-                back = b
-                s = zip(s, b.scores ?? []).map { $0 - $1 + 1e-3 * $0 }  // ties fall back to the forward scores
+                // As run_eval.py's contrast: each option's score averaged over every order of the lettered
+                // options (cancels the model's preference for a letter), forward and reversed, then forward
+                // minus reversed. Questions without lettered options are asked once each way.
+                let perms = letterPermutations(question)
+                func averaged(reverse: Bool) async throws -> (scores: [Double], first: QAResult) {
+                    if perms.isEmpty {
+                        if !reverse { return (f.scores ?? [], f) }
+                        let r = try await ask(
+                            url: url, question: question, selector: selector, k: k, options: options,
+                            generate: false, grounding: false, slots: slots, reverse: true)
+                        return (r.scores ?? [], r)
+                    }
+                    var acc = [Double](repeating: 0, count: options.count)
+                    var firstResult: QAResult? = nil
+                    for (text, perm) in perms {
+                        let identity = perm == Array(0 ..< perm.count)
+                        let r: QAResult
+                        if identity && !reverse {
+                            r = f  // the question as asked, already scored
+                        } else {
+                            r = try await ask(
+                                url: url, question: text, selector: selector, k: k, options: options,
+                                generate: false, grounding: false, slots: slots, reverse: reverse)
+                        }
+                        if identity { firstResult = r }
+                        let sc = r.scores ?? []
+                        for (j, orig) in perm.enumerated() where j < sc.count && orig < acc.count { acc[orig] += sc[j] }
+                    }
+                    return (acc.map { $0 / Double(perms.count) }, firstResult ?? f)
+                }
+                let sp = try await averaged(reverse: false).scores
+                let rev = try await averaged(reverse: true)
+                back = rev.first
+                s = zip(sp, rev.scores).map { $0 - $1 + 1e-3 * $0 }  // ties fall back to the forward scores
             }
             return Look(forward: f, reversed: back, scores: s)
         }
