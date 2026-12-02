@@ -36,6 +36,7 @@ enum FridgeQuestions {
         if a == "yogurt" || a == "pickles" {
             let thing = a == "pickles" ? "pickle jar" : a
             t += [
+                Template(label: "What happens to the \(thing)?", question: "What happens to the \(thing)? It goes from A) open to closed B) closed to open. Answer with the letter."),
                 Template(label: "\(thing) open at the start?", question: "Is the \(thing) open at the start of the video? Answer yes or no."),
                 Template(label: "\(thing) open at the end?", question: "Is the \(thing) open at the end of the video? Answer yes or no."),
             ]
