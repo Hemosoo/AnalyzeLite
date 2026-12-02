@@ -76,6 +76,14 @@ struct AdaptiveAnswer: Sendable {
     var peakMemoryMB: Double { looks.flatMap { [$0.forward.peakMemoryMB, $0.reversed?.peakMemoryMB ?? 0] }.max() ?? 0 }
 }
 
+/// "A" -> "A) yogurt" when the question lists lettered options, so the answer reads as the thing chosen.
+func spelledOut(_ answer: String, in question: String) -> String {
+    guard answer.count == 1, let r = question.range(of: "\(answer)) ") else { return answer }
+    let rest = question[r.upperBound...]
+    let end = rest.firstRange(of: #/ [A-D]\) |\./#)?.lowerBound ?? rest.endIndex
+    return "\(answer)) " + rest[..<end]
+}
+
 func topGap(_ s: [Double]) -> Double {
     let t = s.sorted(by: >)
     return t.count > 1 ? t[0] - t[1] : .infinity
@@ -146,7 +154,7 @@ extension VideoQA {
         }
         let best = scores.indices.max { scores[$0] < scores[$1] } ?? 0
         return AdaptiveAnswer(
-            answer: options[best][0], route: route, confidence: confidence, threshold: threshold, looks: looks,
+            answer: spelledOut(options[best][0], in: question), route: route, confidence: confidence, threshold: threshold, looks: looks,
             scores: scores, best: best, oneLook: second == .single)
     }
 }

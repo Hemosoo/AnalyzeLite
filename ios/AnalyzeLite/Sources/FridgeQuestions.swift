@@ -1,6 +1,8 @@
 // The fridge clips' objects and question wordings (fridge/, fridge2/), for the Ask tab. Each template
 // produces exactly the wording make_questions.py writes into the evaluation sets, so a question asked on the
-// phone is one the method was tested on.
+// phone is one the method was tested on. Where the sets have several wordings, the one the app's default
+// setting answered best on both fridge sets: order questions as lettered options (75% right) rather than
+// "the X or the Y" (50%). Count questions are left out (25%).
 
 enum FridgeQuestions {
     /// Every object in the two fridge sets, as the questions name them.
@@ -23,8 +25,8 @@ enum FridgeQuestions {
         ]
         if a != b {
             t += [
-                Template(label: "Which came out first?", question: "Which object did I pick up first, the \(a) or the \(b)?"),
-                Template(label: "Which went in first?", question: "What did I put in the fridge first, the \(a) or the \(b)?"),
+                Template(label: "Which came out first?", question: "Which object did I pick up first? A) \(a) B) \(b). Answer with the letter."),
+                Template(label: "Which went in first?", question: "What did I put in the fridge first? A) \(a) B) \(b). Answer with the letter."),
             ]
         }
         t += [
@@ -38,15 +40,8 @@ enum FridgeQuestions {
                 Template(label: "\(thing) open at the end?", question: "Is the \(thing) open at the end of the video? Answer yes or no."),
             ]
         }
-        t += [
-            Template(label: "How many taken out?", question: "How many objects did I pick up? Answer with a number."),
-            Template(label: "How many put in?", question: "How many things did I put in the fridge? Answer with a number."),
-        ]
-        if plural(a) {
-            t += [
-                Template(label: "How many \(a) at the end?", question: "How many \(a) are on the shelf at the end of the video? Answer with a number."),
-                Template(label: "\(a): more or fewer?", question: "Does the number of \(a) on the shelf go up or down? Answer up or down."),
-            ]
+        if a == "eggs" {
+            t += [Template(label: "More or fewer eggs?", question: "Does the number of eggs on the shelf go up or down? Answer up or down.")]
         }
         return t
     }

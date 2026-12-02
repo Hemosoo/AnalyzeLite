@@ -51,7 +51,7 @@ struct AskView: View {
     @State private var threshold = VideoQA.defaultThreshold
     @State private var adaptiveAnswer: AdaptiveAnswer?
     @State private var adaptiveThumbs = [CGImage]()
-    @State private var question = "Which object did I pick up first, the yogurt or the ketchup?"
+    @State private var question = "Which object did I pick up first? A) yogurt B) ketchup. Answer with the letter."
     @State private var objectA = "yogurt"
     @State private var objectB = "ketchup"
     @State private var answers = [Answered]()
