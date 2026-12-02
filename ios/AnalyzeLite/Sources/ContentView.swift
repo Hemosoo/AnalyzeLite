@@ -183,7 +183,7 @@ struct AskView: View {
         for s in runs {
             do {
                 let r = try await qa.ask(url: clip, question: question, selector: s, k: k)
-                let thumbs = await qa.thumbnails(clip, indices: r.frames.indices, fps: r.frames.fps)
+                let thumbs = await qa.thumbnails(clip, indices: r.usedIndices, fps: r.frames.fps)
                 answers.append(Answered(selector: s, result: r, thumbs: thumbs))
             } catch {
                 self.error = error.localizedDescription
@@ -229,7 +229,7 @@ struct AnswerCard: View {
             }
             .font(.caption.monospacedDigit())
         } header: {
-            Text("\(a.selector.label) · \(a.result.slots.count) frames")
+            Text("\(a.selector.label) · \(a.result.usedSlots.count) frames")
         }
     }
 }
@@ -286,7 +286,7 @@ struct AdaptiveCard: View {
                 ).font(.caption).foregroundStyle(.secondary)
             }
             ForEach(Array(a.looks.enumerated()), id: \.offset) { i, look in
-                Text("Look \(i + 1): \(look.forward.frames.motion != nil ? "scene-aware" : "uniform"), \(look.forward.slots.count) frames")
+                Text("Look \(i + 1): \(look.forward.frames.motion != nil ? "scene-aware" : "uniform"), \(look.forward.usedSlots.count) frames")
                     .font(.caption2).foregroundStyle(.secondary)
                 Timeline(frames: look.forward.frames, duration: look.forward.frames.info.duration, used: look.forward.usedIndices)
                     .frame(height: 28)

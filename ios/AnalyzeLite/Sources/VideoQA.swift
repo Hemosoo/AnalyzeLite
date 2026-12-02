@@ -44,8 +44,13 @@ struct QAResult: Sendable {
     let peakMemoryMB: Double
     let promptTokens: Int
     var groundedFrame: Int? = nil  // set when a start/end question was asked about one frame
-    var usedIndices: [Int] { slots.map { frames.indices[$0] } }
-    var usedTimes: [Double] { slots.map { frames.times[$0] } }
+    /// The frames the model was actually shown: the grounded frame alone for a start/end question, else the slots.
+    var usedSlots: [Int] {
+        if let g = groundedFrame, let j = slots.first(where: { frames.indices[$0] == g }) { return [j] }
+        return slots
+    }
+    var usedIndices: [Int] { usedSlots.map { frames.indices[$0] } }
+    var usedTimes: [Double] { usedSlots.map { frames.times[$0] } }
 }
 
 /// The prompt text the Python SmolVLM processor builds for a video question (see processing_smolvlm.py).
